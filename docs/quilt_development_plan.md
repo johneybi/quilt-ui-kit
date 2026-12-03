@@ -208,13 +208,13 @@ Theme Studio에서 팔레트, 반경, 밀도와 탐색 방식을 조절하고 CS
 
 ### 패키지 관리와 실행
 
-[CI](../.github/workflows/ci.yml)에 맞춰 pnpm 9와 `pnpm-lock.yaml`을 기준으로 한다. 현재 루트의 npm 스크립트와 두 락파일이 공존한다. M1에서 깨끗한 설치와 두 앱의 검증을 마친 뒤 루트 `packageManager`에 검증한 버전을 고정하고 npm을 호출하는 하위 스크립트와 Playwright 설정을 정리한다. npm 사용처를 정리한 뒤 `package-lock.json`을 제거한다. 의존성을 바꿀 때 해당 manifest와 pnpm 락파일을 함께 갱신한다.
+루트 `package.json`의 `packageManager`에 pnpm 9.15.9를 고정한다. 로컬과 Docker는 Corepack으로, [CI](../.github/workflows/ci.yml)는 `pnpm/action-setup`으로 이 값을 읽는다. 의존성을 바꿀 때 해당 manifest와 루트 `pnpm-lock.yaml`을 함께 갱신한다. 두 앱의 설치와 빌드는 `--frozen-lockfile`로 검증한다.
 
 저장소 루트에서 다음 순서로 검증한다. Playwright 브라우저 설치는 새 환경에서 한 번 실행한다.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --filter web exec playwright install
+pnpm --filter web exec playwright install chromium
 pnpm --filter web run lint
 pnpm --filter web run check
 pnpm --filter web run test:unit --run

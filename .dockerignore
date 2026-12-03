@@ -1,9 +1,12 @@
 # Dependencies
+.pnpm-store/
 node_modules/
 **/node_modules/
 
 # Build outputs
 **/build/
+**/test-results/
+**/playwright-report/
 **/dist/
 **/.svelte-kit/
 

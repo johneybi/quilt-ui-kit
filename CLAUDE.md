@@ -4,14 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-Quilt는 Svelte 5, SvelteKit 2와 TypeScript 기반의 모노레포입니다. 신규 UI 작업은 [개발 기준서 v1.1](docs/quilt_development_plan.md)을 따르고, 기존 컴포넌트 API는 [구현 문서](docs/design_system.md), 진행 상태는 [개발 현황](docs/development_status.md)에서 확인합니다.
+Quilt는 Svelte 5, SvelteKit 3와 TypeScript 기반의 모노레포입니다. 신규 UI 작업은 [개발 기준서 v1.1](docs/quilt_development_plan.md)을 따르고, 기존 컴포넌트 API는 [구현 문서](docs/design_system.md), 진행 상태는 [개발 현황](docs/development_status.md)에서 확인합니다.
 
 ## 필수 명령어
 
 ### 개발 환경 실행
 
 ```bash
-# 저장소 루트에서 pnpm 9 사용
+# 루트 packageManager에 지정한 pnpm 9.15.9 사용
+corepack enable
 pnpm install --frozen-lockfile
 pnpm --filter web run dev
 pnpm --filter admin run dev
@@ -26,7 +27,7 @@ docker compose up -d admin      # http://localhost:3011
 저장소 루트에서 실행합니다. 관리자 앱은 필터를 `admin`으로 바꿉니다.
 
 ```bash
-pnpm --filter web exec playwright install
+pnpm --filter web exec playwright install chromium
 pnpm --filter web run lint
 pnpm --filter web run check
 pnpm --filter web run test:unit --run
@@ -46,10 +47,10 @@ pnpm --filter web run test:e2e e2e/design-system.test.ts
 ### 핵심 기술
 
 - **Svelte 5.0** (Rune 모드 강제 적용)
-- **SvelteKit 2.22** (Full-stack framework)
-- **TypeScript 5.0** (strict mode)
+- **SvelteKit 3.4** (Full-stack framework)
+- **TypeScript 6** (strict mode)
 - **Tailwind CSS 4.0** (유틸리티 기반 스타일링)
-- **Vite 7.0** (개발 서버 및 빌드 도구)
+- **Vite 8** (개발 서버 및 빌드 도구)
 - **pnpm** (패키지 관리자)
 - **shadcn-svelte** (UI 컴포넌트 시스템)
 - **Lucide** (아이콘 라이브러리)
@@ -57,8 +58,8 @@ pnpm --filter web run test:e2e e2e/design-system.test.ts
 
 ### 배포 방식
 
-- 웹은 [adapter-node](apps/web/svelte.config.js)로 빌드하고 프로덕션에서 Node.js로 SSR을 제공합니다.
-- 관리자는 [adapter-static](apps/admin/svelte.config.js)으로 빌드하고 Caddy로 정적 파일을 제공합니다.
+- 웹은 [adapter-node](apps/web/vite.config.ts)로 빌드하고 프로덕션에서 Node.js로 SSR을 제공합니다.
+- 관리자는 [adapter-static](apps/admin/vite.config.ts)으로 빌드하고 Caddy로 정적 파일을 제공합니다.
 - 개발용 Compose의 포트 매핑은 web 3010 → 3000, admin 3011 → 80입니다.
 
 ### 프로젝트 구조
@@ -184,9 +185,9 @@ components/features/recommended/
 
 ### 테스트 프레임워크
 
-- **단위 테스트**: Vitest + @testing-library/svelte
+- **단위 테스트**: Vitest 4 + vitest-browser-svelte
 - **E2E 테스트**: Playwright
-- **브라우저 테스트**: @vitest/browser
+- **브라우저 테스트**: @vitest/browser-playwright
 
 ### 파일 네이밍
 
@@ -248,8 +249,7 @@ pnpm format        # 자동 수정
 
 **캐시 문제:**
 ```bash
-rm -rf .svelte-kit node_modules
-pnpm install
+pnpm run clean
 ```
 
 **Docker 볼륨 초기화:**
@@ -297,7 +297,7 @@ pnpm init
 
 ## 참고 문서
 
-- SvelteKit 2 공식 문서: https://svelte.dev/docs/kit
+- SvelteKit 3 공식 문서: https://svelte.dev/docs/kit
 - Tailwind CSS 4 문서: https://tailwindcss.com
 - shadcn-svelte: https://www.shadcn-svelte.com
 - Playwright: https://playwright.dev
