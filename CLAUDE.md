@@ -4,60 +4,41 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-Angple은 SvelteKit 5와 TypeScript를 기반으로 한 모노레포 프로젝트입니다. 두 개의 독립적인 SvelteKit 애플리케이션(웹, 관리자)을 Docker Compose로 관리합니다.
+Quilt는 Svelte 5, SvelteKit 2와 TypeScript 기반의 모노레포입니다. 신규 UI 작업은 [개발 기준서 v1.1](docs/quilt_development_plan.md)을 따르고, 기존 컴포넌트 API는 [구현 문서](docs/design_system.md), 진행 상태는 [개발 현황](docs/development_status.md)에서 확인합니다.
 
 ## 필수 명령어
 
 ### 개발 환경 실행
 
 ```bash
-# Docker Compose 사용 (권장)
-docker compose up -d web        # 웹 애플리케이션 (http://localhost:5173)
-docker compose up -d admin      # 관리자 대시보드 (http://localhost:5174)
-docker compose up -d            # 모든 서비스 시작
+# 저장소 루트에서 pnpm 9 사용
+pnpm install --frozen-lockfile
+pnpm --filter web run dev
+pnpm --filter admin run dev
 
-# 로컬 개발 (pnpm 사용)
-cd apps/web && pnpm dev         # 웹 개발 서버
-cd apps/admin && pnpm dev       # 관리자 개발 서버
-
-# 루트에서 실행
-npm run dev                     # web 앱 개발 서버
-npm run dev:admin               # admin 앱 개발 서버
+# Docker Compose 사용 시
+docker compose up -d web        # http://localhost:3010
+docker compose up -d admin      # http://localhost:3011
 ```
 
 ### 빌드 및 테스트
 
+저장소 루트에서 실행합니다. 관리자 앱은 필터를 `admin`으로 바꿉니다.
+
 ```bash
-# 웹 애플리케이션
-cd apps/web
-pnpm build                      # 프로덕션 빌드
-pnpm preview                    # 빌드 결과 미리보기
-pnpm check                      # TypeScript 타입 검사
-pnpm check:watch                # 타입 검사 (감시 모드)
-pnpm lint                       # ESLint + Prettier 검사
-pnpm format                     # 코드 포맷팅
-pnpm test                       # 전체 테스트 (unit + e2e)
-pnpm test:unit                  # Vitest 단위 테스트
-pnpm test:e2e                   # Playwright E2E 테스트
-
-# 관리자 대시보드
-cd apps/admin
-# (동일한 명령어 사용)
-
-# 루트에서 실행
-npm run build                   # web 앱 빌드
-npm run build:admin             # admin 앱 빌드
-npm run lint                    # web 앱 린트
-npm run test                    # web 앱 테스트
-npm run format                  # 전체 포맷팅
-npm run clean                   # node_modules 삭제 후 재설치
+pnpm --filter web exec playwright install
+pnpm --filter web run lint
+pnpm --filter web run check
+pnpm --filter web run test:unit --run
+pnpm --filter web run test:e2e
+pnpm --filter web run build
 ```
 
 ### 단일 테스트 실행
 
 ```bash
-cd apps/web
-pnpm test:unit src/lib/components/features/recommended/utils/format-number.ts
+pnpm --filter web run test:unit --run src/lib/community/format.spec.ts
+pnpm --filter web run test:e2e e2e/design-system.test.ts
 ```
 
 ## 기술 스택 및 아키텍처
@@ -76,11 +57,9 @@ pnpm test:unit src/lib/components/features/recommended/utils/format-number.ts
 
 ### 배포 방식
 
-- **SvelteKit Adapter**: `@sveltejs/adapter-static` (nginx 정적 배포)
-- **Docker**: 멀티 스테이지 빌드 (development/production)
-- **컨테이너 구성**:
-  - `angple-web`: 웹 애플리케이션 (포트 5173 → 80)
-  - `angple-admin`: 관리자 대시보드 (포트 5174 → 80)
+- 웹은 [adapter-node](apps/web/svelte.config.js)로 빌드하고 프로덕션에서 Node.js로 SSR을 제공합니다.
+- 관리자는 [adapter-static](apps/admin/svelte.config.js)으로 빌드하고 Caddy로 정적 파일을 제공합니다.
+- 개발용 Compose의 포트 매핑은 web 3010 → 80, admin 3011 → 80입니다.
 
 ### 프로젝트 구조
 
@@ -174,13 +153,7 @@ components/features/recommended/
 
 ### UI 컴포넌트 시스템
 
-**새 UI 컴포넌트 추가:**
-```bash
-cd apps/web
-pnpm dlx shadcn-svelte@latest add button
-pnpm dlx shadcn-svelte@latest add card
-pnpm dlx shadcn-svelte@latest add dialog
-```
+기존 Quilt 구성요소와 공통 계약을 먼저 확인합니다. Select, Dialog, Drawer는 Bits UI의 키보드·포커스 처리를 우선 활용하고, 새 속성과 상태는 디자인 시스템 문서와 예제에 함께 반영합니다.
 
 **사용 예시:**
 ```svelte
@@ -255,14 +228,9 @@ const posts = await apiClient.getFreePosts(1, 10);
 ### 테스트 실행 흐름
 
 ```bash
-# 1. 전체 테스트 스위트 실행
-pnpm test
-
-# 2. 특정 파일 테스트
-pnpm test:unit src/lib/utils.ts
-
-# 3. E2E 테스트만 실행
-pnpm test:e2e
+# 저장소 루트에서 서버와 브라우저 프로젝트를 함께 실행
+pnpm --filter web run test:unit --run
+pnpm --filter web run test:e2e
 ```
 
 ## 환경 변수
@@ -302,7 +270,7 @@ docker compose -f compose.yml up -d
 
 # 특징:
 # - 멀티 스테이지 빌드
-# - 최적화된 nginx 정적 서빙
+# - web은 Node.js SSR, admin은 Caddy 정적 서빙
 # - target: production
 ```
 
@@ -336,25 +304,9 @@ docker compose up -d --build
 
 ## Git 워크플로우
 
-### 브랜치 전략
+[프로젝트 운영 기준](CONTRIBUTING.md)을 따릅니다. 작업 전 현재 브랜치, 추적 대상, 기존 변경과 [첫 통합 상태](docs/development_status.md)를 확인합니다. Quilt의 푸시 및 PR 대상은 `origin`의 `johneybi/quilt-ui-kit`입니다.
 
-- `main`: 메인 브랜치 (PR 타겟)
-- `feature/*`: 기능 개발 브랜치
-- `fix/*`: 버그 수정 브랜치
-
-### 커밋 전 체크리스트
-
-```bash
-pnpm check         # 타입 검사
-pnpm lint          # 린트 검사
-pnpm test          # 테스트 실행
-pnpm build         # 빌드 검증
-```
-
-### Husky 훅
-
-- **pre-commit**: `lint-staged` 실행 (ESLint + Prettier)
-- **commit-msg**: `commitlint` 검증
+첫 통합 이후에는 `origin/main`에서 짧은 작업 브랜치를 만들고 결과 단위로 PR을 엽니다. 커밋과 PR 제목은 `type(scope): 한국어 변경 요약`으로 작성합니다. 병합은 일반 PR에 squash를 사용합니다. 검사 결과는 실제 실행 기록을 바탕으로 [PR 템플릿](.github/pull_request_template.md)에 남깁니다.
 
 ## 워크스페이스 관리
 
@@ -362,7 +314,7 @@ pnpm build         # 빌드 검증
 
 ```bash
 # 루트 워크스페이스 의존성
-npm install -D <package> -w angple
+pnpm add -Dw <package>
 
 # 특정 앱 의존성
 pnpm add <package> --filter web
@@ -389,7 +341,7 @@ pnpm init
 
 ## 참고 문서
 
-- SvelteKit 5 공식 문서: https://svelte.dev/docs/kit
+- SvelteKit 2 공식 문서: https://svelte.dev/docs/kit
 - Tailwind CSS 4 문서: https://tailwindcss.com
 - shadcn-svelte: https://www.shadcn-svelte.com
 - Playwright: https://playwright.dev
