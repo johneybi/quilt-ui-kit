@@ -230,12 +230,12 @@ export function getMockFreeComments(page = 1, limit = 50): PaginatedResponse<Fre
                 const createdDate = new Date();
                 createdDate.setHours(createdDate.getHours() + (i + j) * 2 + 1);
                 comments.push({
-                    id: String(i + j),
+                    id: `reply-${comment.id}-${j}`,
                     content: commentReplies[j].content,
                     author: author,
                     author_id: authorId,
                     likes: Math.floor(Math.random() * 100),
-                    depth: j + 1,
+                    depth: 1,
                     parent_id: comment.id,
                     created_at: createdDate.toISOString(),
                     updated_at: createdDate.toISOString()

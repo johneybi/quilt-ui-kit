@@ -6,6 +6,8 @@
     import type { PageData } from './$types.js';
     import { NeoKeyButton } from '$lib/components/ui/neo-key-button/index.js';
     import Heart from '@lucide/svelte/icons/heart';
+    import { CommentThread } from '$lib/components/community';
+    import type { CommunityComment } from '$lib/community/types';
 
     let { data }: { data: PageData } = $props();
 
@@ -27,6 +29,19 @@
     }
 
     let isLiked = $state(false);
+    let comments = $derived(
+        data.comments.items.map(
+            (comment): CommunityComment => ({
+                id: String(comment.id),
+                author: comment.author,
+                content: comment.content,
+                createdAt: comment.created_at,
+                likes: comment.likes,
+                depth: comment.depth,
+                isAuthor: comment.author_id === data.post.author_id
+            })
+        )
+    );
 </script>
 
 <svelte:head>
@@ -137,47 +152,14 @@
         </p>
     {/if}
 
-    <Card class="bg-background ">
+    <Card class="bg-background">
         <CardHeader>
-            <p>댓글</p>
-            <ul>
-                {#each data.comments.items as comment, i (i)}
-                    <li
-                        style="margin-left: {(comment.depth ?? 0) * 1.25}rem"
-                        class="{comment.depth
-                            ? 'reply'
-                            : 'parent'} border-border border-b pb-2 pt-2 last:border-none"
-                    >
-                        <div class="mb-2 flex flex-wrap items-center gap-4">
-                            <div class="flex items-center gap-2">
-                                <div
-                                    class="bg-primary text-primary-foreground flex size-10 items-center justify-center rounded-full"
-                                >
-                                    {comment.author.charAt(0).toUpperCase()}
-                                </div>
-                                <div>
-                                    <p class="text-foreground font-medium">{comment.author}</p>
-                                    <p class="text-secondary-foreground text-sm">
-                                        {formatDate(comment.created_at)}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="text-secondary-foreground ml-auto flex gap-4 text-sm">
-                                <span>👍 {(comment.likes ?? 0).toLocaleString()}</span>
-                            </div>
-                        </div>
-                        <div>{comment.content}</div>
-                    </li>
-                {/each}
-            </ul>
+            <h2 class="text-base font-medium">
+                댓글 <span class="text-secondary-foreground text-sm"
+                    >{data.post.comments_count}</span
+                >
+            </h2>
+            <CommentThread {comments} />
         </CardHeader>
     </Card>
 </div>
-
-<style>
-    .prose {
-        font-size: 1rem;
-        line-height: 1.75;
-    }
-</style>

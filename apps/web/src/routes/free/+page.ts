@@ -2,8 +2,11 @@ import { apiClient } from '$lib/api/index.js';
 import type { PageLoad } from './$types.js';
 
 export const load: PageLoad = async ({ url }) => {
-    const page = Number(url.searchParams.get('page')) || 1;
-    const limit = Number(url.searchParams.get('limit')) || 20;
+    const rawPage = Number(url.searchParams.get('page'));
+    const rawLimit = Number(url.searchParams.get('limit'));
+    const page = Number.isFinite(rawPage) ? Math.max(1, Math.floor(rawPage)) : 1;
+    const limit =
+        Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(100, Math.floor(rawLimit) || 1) : 20;
 
     try {
         const data = await apiClient.getFreePosts(page, limit);
