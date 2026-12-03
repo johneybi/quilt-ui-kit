@@ -1,0 +1,20 @@
+services:
+  # Web Application
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: production
+    ports:
+      - "${WEB_PORT:-3010}:3000"
+    restart: unless-stopped
+
+  # Admin Dashboard
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+      target: production
+    ports:
+      - "${ADMIN_PORT:-3011}:80"
+    restart: unless-stopped

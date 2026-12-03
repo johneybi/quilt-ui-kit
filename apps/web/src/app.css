@@ -1,0 +1,272 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/static/split/WantedSans.min.css');
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/components.css';
+@import './styles/utilities.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --radius: 0.625rem;
+    /* 기본 뉴트럴은 Dusty입니다. 색상 변경 시 이 스케일만 교체합니다. */
+    --neutral-0: #fff;
+    --neutral-50: var(--color-dusty-50);
+    --neutral-100: var(--color-dusty-100);
+    --neutral-200: var(--color-dusty-200);
+    --neutral-300: var(--color-dusty-300);
+    --neutral-400: var(--color-dusty-400);
+    --neutral-500: var(--color-dusty-500);
+    --neutral-600: var(--color-dusty-600);
+    --neutral-700: var(--color-dusty-700);
+    --neutral-800: var(--color-dusty-800);
+    --neutral-900: var(--color-dusty-900);
+    --neutral-950: var(--color-dusty-950);
+    --background: var(--neutral-0);
+    --foreground: var(--neutral-900);
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --popover: var(--background);
+    --popover-foreground: var(--foreground);
+    --primary: var(--neutral-800);
+    --primary-foreground: var(--neutral-50);
+    --secondary: var(--neutral-200);
+    --secondary-foreground: var(--neutral-600);
+    --muted: var(--neutral-100);
+    --muted-foreground: var(--neutral-600);
+    --accent: var(--neutral-100);
+    --accent-foreground: var(--neutral-900);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: var(--neutral-0);
+    /* 홈의 Dusty, 파랑·초록·주황 아이콘 배지를 그대로 의미 토큰으로 연결합니다. */
+    --brand: var(--neutral-600);
+    --brand-subtle: var(--subtle-color);
+    --info: var(--color-blue-600);
+    --info-subtle: var(--color-blue-100);
+    --success: var(--color-green-600);
+    --success-subtle: var(--color-green-100);
+    --warning: var(--color-orange-600);
+    --warning-subtle: var(--color-orange-100);
+    --border: var(--neutral-200);
+    --input: var(--border);
+    --ring: var(--neutral-600);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --sidebar: var(--chrome);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --canvas-color: var(--neutral-100);
+    --surface: var(--background);
+    --chrome: var(--neutral-50);
+    --chrome-tint: color-mix(in oklab, var(--chrome) 82%, transparent);
+    --chrome-edge: color-mix(in oklab, var(--neutral-0) 78%, transparent);
+    --chrome-blur: 20px;
+    --subtle-color: var(--neutral-200);
+}
+
+.dark {
+    --background: var(--neutral-900);
+    --foreground: var(--neutral-50);
+    --card: var(--neutral-800);
+    --popover: var(--neutral-800);
+    --primary: var(--neutral-200);
+    --primary-foreground: var(--neutral-900);
+    --secondary: var(--neutral-800);
+    --secondary-foreground: var(--neutral-200);
+    --muted: var(--neutral-800);
+    --muted-foreground: var(--neutral-300);
+    --accent: var(--neutral-800);
+    --accent-foreground: var(--neutral-50);
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-foreground: var(--neutral-950);
+    --brand: var(--neutral-300);
+    --brand-subtle: var(--subtle-color);
+    --info: var(--color-blue-400);
+    --info-subtle: color-mix(in oklab, var(--color-blue-900) 30%, transparent);
+    --success: var(--color-green-400);
+    --success-subtle: color-mix(in oklab, var(--color-green-900) 30%, transparent);
+    --warning: var(--color-orange-400);
+    --warning-subtle: color-mix(in oklab, var(--color-orange-900) 30%, transparent);
+    --border: var(--neutral-700);
+    --ring: var(--neutral-400);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --canvas-color: color-mix(in oklab, var(--neutral-900) 70%, var(--neutral-800));
+    --surface: var(--canvas-color);
+    --chrome: var(--background);
+    --chrome-tint: color-mix(in oklab, var(--chrome) 86%, transparent);
+    --chrome-edge: color-mix(in oklab, var(--neutral-0) 10%, transparent);
+    --subtle-color: var(--neutral-800);
+}
+
+@theme {
+    /* Dusty 색상 팔레트 */
+    --color-dusty-50: hsl(200 8% 98%);
+    --color-dusty-100: hsl(195 6% 95%);
+    --color-dusty-200: hsl(190 5% 90%);
+    --color-dusty-300: hsl(185 5% 82%);
+    --color-dusty-400: hsl(180 5% 66%);
+    --color-dusty-500: hsl(180 5% 50%);
+    --color-dusty-600: hsl(180 6% 38%);
+    --color-dusty-700: hsl(180 6% 28%);
+    --color-dusty-800: hsl(180 7% 18%);
+    --color-dusty-900: hsl(180 7% 11%);
+    --color-dusty-950: hsl(180 8% 7%);
+
+    /* 스크린 브레이크포인트 */
+    --breakpoint-2xl: 1440px;
+
+    /* 폰트 스택 */
+    --font-sans: 'Wanted Sans Variable', 'Wanted Sans', -apple-system, BlinkMacSystemFont, system-ui,
+        'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+}
+
+@theme inline {
+    --color-neutral-0: var(--neutral-0);
+    --color-neutral-50: var(--neutral-50);
+    --color-neutral-100: var(--neutral-100);
+    --color-neutral-200: var(--neutral-200);
+    --color-neutral-300: var(--neutral-300);
+    --color-neutral-400: var(--neutral-400);
+    --color-neutral-500: var(--neutral-500);
+    --color-neutral-600: var(--neutral-600);
+    --color-neutral-700: var(--neutral-700);
+    --color-neutral-800: var(--neutral-800);
+    --color-neutral-900: var(--neutral-900);
+    --color-neutral-950: var(--neutral-950);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-background: var(--background);
+    --color-canvas: var(--canvas-color);
+    --color-surface: var(--surface);
+    --color-chrome: var(--chrome);
+    --color-subtle: var(--subtle-color);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-brand: var(--brand);
+    --color-brand-subtle: var(--brand-subtle);
+    --color-info: var(--info);
+    --color-info-subtle: var(--info-subtle);
+    --color-success: var(--success);
+    --color-success-subtle: var(--success-subtle);
+    --color-warning: var(--warning);
+    --color-warning-subtle: var(--warning-subtle);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    /* 1) 기본 폰트 적용 + 스무딩(맥), 커닝/리거처 통일 */
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        /* macOS */
+        -moz-osx-font-smoothing: grayscale;
+        /* macOS */
+        text-rendering: optimizeLegibility;
+        font-kerning: normal;
+        font-feature-settings: 'kern', 'liga';
+    }
+
+    body {
+        @apply bg-background text-foreground text-base leading-relaxed;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    /* 2) 모든 요소가 html의 폰트/옵션을 ‘상속’하도록 고정 */
+    *,
+    ::before,
+    ::after {
+        font-family: inherit;
+        font-kerning: inherit;
+        font-feature-settings: inherit;
+    }
+
+    /* 3) 기본 가중치 강제(가변폰트일 때 wght 축도 고정) */
+    body {
+        @apply bg-background text-foreground;
+        @apply text-base leading-relaxed;
+        font-weight: 400;
+        /* == font-normal */
+    }
+
+    /* 4) 제목 두께도 명시(브라우저 합성볼드 방지용) */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: 700;
+    }
+
+    :where(a, button, input, textarea, select):focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer utilities {
+    .container {
+        @apply mx-auto px-0 md:px-6;
+        max-width: 1440px;
+    }
+}
