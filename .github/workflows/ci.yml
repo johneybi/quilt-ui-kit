@@ -113,7 +113,8 @@ jobs:
   # 테스트 (unit + e2e)
   test:
     name: Test (${{ matrix.app }})
-    runs-on: ubuntu-latest
+    # 현재 잠긴 Playwright 버전은 Ubuntu 26.04용 Chromium을 지원하지 않는다.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         app: [web, admin]
@@ -137,7 +138,7 @@ jobs:
 
       - name: Install Playwright browsers
         working-directory: apps/${{ matrix.app }}
-        run: pnpm exec playwright install --with-deps
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run tests
         working-directory: apps/${{ matrix.app }}
@@ -217,13 +218,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Setup reviewdog
+        uses: reviewdog/action-setup@v1
+
       - name: ESLint Review
-        uses: reviewdog/action-eslint@v1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          reporter: github-pr-review
-          workdir: apps/${{ matrix.app }}
-          eslint_flags: '.'
+        working-directory: apps/${{ matrix.app }}
+        env:
+          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          pnpm exec eslint . --format json |
+            jq -r '.[] | .filePath as $path | .messages[] |
+              "\($path):\(.line // 1):\(.column // 1): \(.message) [\(.ruleId // "eslint")]"' |
+            reviewdog -efm='%f:%l:%c: %m' -name=eslint -reporter=github-pr-review
 
   # TypeScript/Svelte 타입 체크 리뷰 (PR only)
   typecheck-review:
