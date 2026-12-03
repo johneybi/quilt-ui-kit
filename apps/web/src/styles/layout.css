@@ -1,4 +1,49 @@
 @layer components {
+    .navigation-surface,
+    .navigation-glass {
+        background-color: var(--chrome);
+    }
+
+    header.navigation-glass::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, var(--chrome-edge) 45%, transparent);
+    }
+
+    .navigation-drawer {
+        --chrome-tint: color-mix(in oklab, var(--chrome) 94%, transparent);
+    }
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .navigation-surface,
+        .navigation-glass {
+            background-color: var(--chrome-tint);
+            -webkit-backdrop-filter: blur(var(--chrome-blur)) saturate(1.12);
+            backdrop-filter: blur(var(--chrome-blur)) saturate(1.12);
+        }
+    }
+
+    .design-system-backdrop {
+        @apply border-border/50 bg-surface pointer-events-none fixed border-t;
+        inset: 3rem 0 0;
+    }
+
+    @media (min-width: 768px) {
+        .design-system-backdrop {
+            top: 4rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .design-system-backdrop {
+            @apply rounded-tl-xl border-l;
+            left: calc(max(0px, (100% - 1440px) / 2) + 230px + 1.5rem);
+        }
+    }
+
     .snb-backdrop-left,
     .snb-backdrop-right {
         @apply border-border bg-canvas absolute -z-10 border-t;

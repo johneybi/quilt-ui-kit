@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('홈페이지가 올바르게 로드된다', async ({ page }) => {
     await page.goto('/');
     // 로고가 보이는지 확인
-    await expect(page.getByAltText('damoang')).toBeVisible();
+    await expect(page.getByAltText('Quilt')).toBeVisible();
 });
 
 test('다크모드 토글이 올바르게 작동한다', async ({ page }) => {
