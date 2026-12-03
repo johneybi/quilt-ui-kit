@@ -119,6 +119,11 @@
         </p>
     </section>
 
+    <section id="examples" class="flex scroll-mt-24 items-center justify-between gap-4">
+        <h2 class="text-quilt-section">대시보드 예제</h2>
+        <Button href="/design-system/examples/overview">Overview 열기</Button>
+    </section>
+
     <ExampleSection
         id="foundations"
         number="01"

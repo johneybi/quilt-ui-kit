@@ -1,5 +1,11 @@
 export const designNavigation = [
-    { title: '시작하기', items: [{ id: 'overview', label: '디자인시스템 소개' }] },
+    {
+        title: '시작하기',
+        items: [
+            { id: 'overview', label: '디자인시스템 소개' },
+            { id: 'examples', label: '대시보드 예제' }
+        ]
+    },
     {
         title: '스타일',
         items: [
