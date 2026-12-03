@@ -1,45 +1,22 @@
-FROM node:lts-alpine3.22 AS base
+FROM node:24.11.1-alpine3.22 AS base
 
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
-
-# Development stage
-FROM base AS development
-
-# Create non-root user for development
-RUN adduser -D -u 1001 -s /bin/sh devuser
-
-# Set working directory to admin app
-WORKDIR /app/apps/admin
-
-# Copy source code
-COPY apps/admin .
-
-# Install dependencies
-RUN pnpm install
-
-# Change ownership to non-root user
-RUN chown -R devuser:devuser /app
-
-# Switch to non-root user
-USER devuser
-
-# Start development server
-CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "80"]
-
-# Build stage
-FROM base AS builder
-
-# Set working directory
 WORKDIR /app
+ENV COREPACK_HOME=/opt/corepack
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+RUN corepack enable && pnpm --version
+COPY apps/admin/package.json ./apps/admin/
 
-# Copy application source
-COPY apps/admin .
+FROM base AS workspace
+COPY apps/admin ./apps/admin
+RUN pnpm --filter admin install --frozen-lockfile
 
-# Build the application
-RUN pnpm install --frozen-lockfile
-RUN pnpm run build
+FROM workspace AS development
+RUN adduser -D -u 1001 -s /bin/sh devuser && chown -R devuser:devuser /app/apps/admin
+USER devuser
+CMD ["pnpm", "--filter", "admin", "run", "dev", "--host", "0.0.0.0", "--port", "80"]
+
+FROM workspace AS builder
+RUN pnpm --filter admin run build
 
 # Production stage
 FROM caddy:2.10-alpine AS production
@@ -57,7 +34,7 @@ WORKDIR /app
 COPY --chown=caddyadmin:caddyadmin apps/admin/Caddyfile /etc/caddy/Caddyfile
 
 # Copy built application from builder
-COPY --from=builder --chown=caddyadmin:caddyadmin /app/build ./build
+COPY --from=builder --chown=caddyadmin:caddyadmin /app/apps/admin/build ./build
 
 # Switch to non-root user
 USER caddyadmin

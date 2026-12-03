@@ -6,9 +6,11 @@ Quilt는 Svelte 5로 구현한 디자인 시스템입니다. 현재 커뮤니티
 
 ## 로컬 개발
 
-CI와 같은 pnpm 9를 사용해 저장소 루트에서 실행합니다.
+Node.js는 `.nvmrc`의 24.11.1, pnpm은 루트 `package.json`의 9.15.9를 기준으로 합니다. 저장소 루트에서 Corepack을 활성화한 뒤 `pnpm --version`이 `9.15.9`인지 확인합니다.
 
 ```bash
+corepack enable
+pnpm --version
 pnpm install --frozen-lockfile
 pnpm --filter web run dev
 ```
@@ -21,10 +23,10 @@ pnpm --filter web run dev
 
 구성요소의 타입과 사용 방법은 [디자인시스템 문서](docs/design_system.md), 구현 현황은 [개발 현황](docs/development_status.md)에 정리되어 있습니다.
 
-새 환경에서는 Playwright 브라우저를 설치한 뒤 서버와 브라우저 테스트를 모두 실행합니다.
+새 환경에서는 Chromium을 설치하고 아래 검사를 실행합니다. 관리자 앱은 `web`을 `admin`으로 바꿔 검사합니다. 두 앱의 E2E 테스트는 같은 포트 4173을 사용하므로 순서대로 실행합니다.
 
 ```bash
-pnpm --filter web exec playwright install
+pnpm --filter web exec playwright install chromium
 pnpm --filter web run lint
 pnpm --filter web run check
 pnpm --filter web run test:unit --run
@@ -32,7 +34,7 @@ pnpm --filter web run test:e2e
 pnpm --filter web run build
 ```
 
-특정 브라우저 테스트만 실행할 때는 `pnpm --filter web run test:e2e e2e/design-system.test.ts` 또는 `pnpm --filter web run test:e2e e2e/demo.test.ts`를 사용합니다. 기존 npm 스크립트와 락파일 정리는 M1 작업입니다.
+특정 브라우저 테스트만 실행할 때는 `pnpm --filter web run test:e2e e2e/design-system.test.ts` 또는 `pnpm --filter web run test:e2e e2e/demo.test.ts`를 사용합니다. 의존성 변경은 루트 `pnpm-lock.yaml`에만 기록합니다.
 
 ## Tech Stack
 
@@ -44,7 +46,7 @@ pnpm --filter web run build
 
 ## Docker Compose
 
-루트에서 `docker compose up --build`로 개발 서버를 시작합니다. 기본 포트는 web 3010, admin 3011이며 `.env.example`에서 포트 설정을 확인할 수 있습니다.
+루트에서 `docker compose up --build`로 개발 서버를 시작합니다. 프로덕션 이미지 빌드는 `docker compose -f compose.yml build`로 검증합니다. 기본 포트는 web 3010, admin 3011이며 `.env.example`에서 포트 설정을 확인할 수 있습니다.
 
 ## Project Structure
 

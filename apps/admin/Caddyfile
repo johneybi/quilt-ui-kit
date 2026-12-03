@@ -12,19 +12,11 @@
         # Set this path to your site's directory.
         root * /app/build
 
-        # SPA routing - fallback to index.html
-        try_files {path} /index.html
-
-        # Enable the static file server.
-        file_server
-
-        # Another common task is to set up a reverse proxy:
-        # reverse_proxy localhost:8080
-
-        # Or serve a PHP site through php-fpm:
-        # php_fastcgi localhost:9000
-
-        respond /health "OK" 200
+        route {
+                respond /health "OK" 200
+                try_files {path} /index.html
+                file_server
+        }
 }
 
 # Refer to the Caddy docs for more information:

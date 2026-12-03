@@ -3,22 +3,24 @@
     "version": "0.1.0",
     "description": "Quilt UI Kit",
     "private": true,
-    "workspaces": [
-        "apps/*",
-        "packages/*"
-    ],
+    "packageManager": "pnpm@9.15.9",
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "esbuild"
+        ]
+    },
     "scripts": {
-        "dev": "cd apps/web && npm run dev",
-        "dev:admin": "cd apps/admin && npm run dev",
-        "build": "cd apps/web && npm run build",
-        "build:admin": "cd apps/admin && npm run build",
-        "check": "npm run check --workspace=web",
-        "test:unit": "npm run test:unit --workspace=web -- --run --project=server",
-        "test:design-system": "npm run test:e2e --workspace=web -- e2e/design-system.test.ts",
+        "dev": "pnpm --filter web run dev",
+        "dev:admin": "pnpm --filter admin run dev",
+        "build": "pnpm --filter web run build",
+        "build:admin": "pnpm --filter admin run build",
+        "check": "pnpm --filter web run check",
+        "test:unit": "pnpm --filter web run test:unit --run --project=server",
+        "test:design-system": "pnpm --filter web run test:e2e e2e/design-system.test.ts",
         "format": "prettier --write \"**/*.{js,ts,svelte,json,md}\"",
-        "lint": "cd apps/web && npm run lint",
-        "test": "cd apps/web && npm run test",
-        "clean": "rm -rf node_modules apps/*/node_modules && npm install"
+        "lint": "pnpm --filter web run lint",
+        "test": "pnpm --filter web run test",
+        "clean": "pnpm install --force --frozen-lockfile"
     },
     "devDependencies": {
         "@changesets/cli": "^2.26.2",
@@ -36,8 +38,7 @@
         "typescript": "^5.0.0"
     },
     "engines": {
-        "node": ">=18.0.0",
-        "npm": ">=9.0.0"
+        "node": "^20.19.0 || ^22.12.0 || >=24"
     },
     "repository": {
         "type": "git",

@@ -5,7 +5,7 @@ export default defineConfig({
         baseURL: 'http://127.0.0.1:4173'
     },
     webServer: {
-        command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+        command: 'pnpm run build && pnpm run preview --host 127.0.0.1 --port 4173 --strictPort',
         port: 4173,
         timeout: 120_000,
         reuseExistingServer: !process.env.CI

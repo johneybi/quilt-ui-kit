@@ -11,7 +11,8 @@ Quilt는 Svelte 5, SvelteKit 2와 TypeScript 기반의 모노레포입니다. �
 ### 개발 환경 실행
 
 ```bash
-# 저장소 루트에서 pnpm 9 사용
+# 루트 packageManager에 지정한 pnpm 9.15.9 사용
+corepack enable
 pnpm install --frozen-lockfile
 pnpm --filter web run dev
 pnpm --filter admin run dev
@@ -26,7 +27,7 @@ docker compose up -d admin      # http://localhost:3011
 저장소 루트에서 실행합니다. 관리자 앱은 필터를 `admin`으로 바꿉니다.
 
 ```bash
-pnpm --filter web exec playwright install
+pnpm --filter web exec playwright install chromium
 pnpm --filter web run lint
 pnpm --filter web run check
 pnpm --filter web run test:unit --run
@@ -248,8 +249,7 @@ pnpm format        # 자동 수정
 
 **캐시 문제:**
 ```bash
-rm -rf .svelte-kit node_modules
-pnpm install
+pnpm run clean
 ```
 
 **Docker 볼륨 초기화:**
