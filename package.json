@@ -41,7 +41,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/damoang/angple.git"
+        "url": "https://github.com/johneybi/quilt-ui-kit.git"
     },
     "keywords": [
         "svelte",
