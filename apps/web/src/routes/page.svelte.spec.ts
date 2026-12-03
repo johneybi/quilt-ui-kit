@@ -4,7 +4,7 @@ import Page from './+page.svelte';
 
 describe('/+page.svelte', () => {
     it('should render without errors', async () => {
-        const { container } = render(Page);
+        const { container } = await render(Page);
         expect(container).toBeTruthy();
     });
 });

@@ -6,7 +6,6 @@ import filenamesPlugin from 'eslint-plugin-filenames-simple';
 import globals from 'globals';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript-eslint';
-import svelteConfig from './svelte.config.js';
 
 const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
@@ -38,8 +37,7 @@ export default ts.config(
             parserOptions: {
                 projectService: true,
                 extraFileExtensions: ['.svelte'],
-                parser: ts.parser,
-                svelteConfig
+                parser: ts.parser
             }
         }
     },
@@ -52,7 +50,6 @@ export default ts.config(
             '**/app.html', // 특수 SvelteKit 파일
             '**/app.css', // CSS 파일
             '**/vite.config.*', // 설정 파일들
-            '**/svelte.config.*',
             '**/eslint.config.*',
             '**/playwright.config.*',
             '**/tsconfig.*'

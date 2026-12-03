@@ -38,11 +38,11 @@ pnpm --filter web run build
 
 ## Tech Stack
 
--   **SvelteKit 2** - Full-stack web framework
+-   **SvelteKit 3** - Full-stack web framework
 -   **Svelte 5** - Component framework
--   **TypeScript 5** - Type safety
+-   **TypeScript 6** - Type safety
 -   **Tailwind CSS 4** - Utility-first CSS
--   **Vite 7** - Build tool
+-   **Vite 8** - Build tool
 
 ## Docker Compose
 
