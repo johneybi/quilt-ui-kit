@@ -20,7 +20,7 @@
 
 ## M1 개발 환경
 
-루트 `package.json`의 `packageManager`에 pnpm 9.15.9를 고정했습니다. 두 앱과 Docker 빌드는 [공통 락파일](../pnpm-lock.yaml)로 설치합니다. CI와 Docker의 Node.js 기준은 24.11.1이며, Windows 로컬에서는 Node.js 22.21.1로 새 설치와 테스트를 검증했습니다.
+루트 `package.json`의 `packageManager`에 pnpm 10.34.9를 고정했습니다. 두 앱과 Docker 빌드는 [공통 락파일](../pnpm-lock.yaml)로 설치합니다. CI와 Docker의 Node.js 기준은 24.11.1이며, Windows 로컬에서는 Node.js 22.21.1로 새 설치와 테스트를 검증했습니다.
 
 [PR #2](https://github.com/johneybi/quilt-ui-kit/pull/2)에서 두 앱을 SvelteKit 3, Vite 8, TypeScript 6, Vitest 4로 갱신하고 두 의존성 감사를 통과했습니다. 병합 커밋은 `d85628f`입니다.
 
