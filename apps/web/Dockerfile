@@ -1,49 +1,83 @@
-# Web SvelteKit Application Dockerfile
-FROM node:24-alpine AS development
+FROM node:lts-alpine3.22 AS base
 
-WORKDIR /app
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
 
-RUN npm install -g pnpm
+# -----------------------------
+# Development stage
+# -----------------------------
+FROM base AS development
 
-COPY apps/web/package.json apps/web/pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+# Create non-root user for development
+RUN adduser -D -u 1001 -s /bin/sh devuser
 
-COPY . .
-
-EXPOSE 5174
-
-CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "5174"]
-
-# Production build stage
-FROM node:24-alpine AS build
-
-WORKDIR /app
-
-RUN npm install -g pnpm
-
-COPY . .
+# Set working directory to web app
 WORKDIR /app/apps/web
-RUN pnpm install --frozen-lockfile
-RUN pnpm add -D @sveltejs/adapter-static
-RUN pnpm build
 
-# Production stage with nginx
-FROM nginx:alpine AS production
+# Copy source code
+COPY apps/web .
 
-# 빌드된 파일을 nginx로 복사
-COPY --from=build /app/apps/web/build /usr/share/nginx/html
+# Install dependencies
+RUN pnpm install
 
-# nginx 설정 (SPA용)
-RUN echo 'server { \
-    listen 80; \
-    server_name localhost; \
-    root /usr/share/nginx/html; \
-    index index.html; \
-    location / { \
-        try_files $uri $uri/ /index.html; \
-    } \
-}' > /etc/nginx/conf.d/default.conf
+# Change ownership to non-root user
+RUN chown -R devuser:devuser /app
 
-EXPOSE 80
+# Switch to non-root user
+USER devuser
 
-CMD ["nginx", "-g", "daemon off;"]
+# Start development server
+CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "80"]
+
+# -----------------------------
+# Build stage
+# -----------------------------
+FROM base AS builder
+
+# Set working directory
+WORKDIR /app
+
+# Copy workspace configuration files
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
+
+# Copy application source
+COPY apps/web ./apps/web
+
+# Install dependencies and build
+RUN pnpm install --frozen-lockfile --filter web
+RUN pnpm --filter web run build
+
+# -----------------------------
+# Production stage (SSR Node.js)
+# -----------------------------
+FROM base AS production
+
+# Create non-root user
+RUN adduser -D -u 1001 -s /bin/sh nodeuser
+
+WORKDIR /app
+
+# Copy built application from builder
+COPY --from=builder --chown=nodeuser:nodeuser /app/apps/web/build ./build
+COPY --from=builder --chown=nodeuser:nodeuser /app/apps/web/package.json ./package.json
+
+# Install production dependencies only
+RUN pnpm install --prod --frozen-lockfile
+
+# Switch to non-root user
+USER nodeuser
+
+# Environment variables
+ENV NODE_ENV=production
+ENV PORT=3000
+
+# Expose port
+EXPOSE 3000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:3000/health || exit 1
+
+# Start the application
+CMD ["node", "build"]

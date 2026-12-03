@@ -1,0 +1,30 @@
+services:
+  # Web Application
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: production
+    container_name: angple-web
+    ports:
+      - "3010:80"
+    restart: unless-stopped
+    networks:
+      - angple-network
+
+  # Admin Dashboard
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+      target: production
+    container_name: angple-admin
+    ports:
+      - "3011:80"
+    restart: unless-stopped
+    networks:
+      - angple-network
+
+networks:
+  angple-network:
+    external: true  # angple-backend의 네트워크 사용

@@ -1,49 +1,73 @@
-# Admin SvelteKit Application Dockerfile
-FROM node:24-alpine AS development
+FROM node:lts-alpine3.22 AS base
 
-WORKDIR /app
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
 
-RUN npm install -g pnpm
+# Development stage
+FROM base AS development
 
-COPY apps/admin/package.json apps/admin/pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+# Create non-root user for development
+RUN adduser -D -u 1001 -s /bin/sh devuser
 
-COPY . .
-
-EXPOSE 5173
-
-CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "5173"]
-
-# Production build stage
-FROM node:24-alpine AS build
-
-WORKDIR /app
-
-RUN npm install -g pnpm
-
-COPY . .
+# Set working directory to admin app
 WORKDIR /app/apps/admin
+
+# Copy source code
+COPY apps/admin .
+
+# Install dependencies
+RUN pnpm install
+
+# Change ownership to non-root user
+RUN chown -R devuser:devuser /app
+
+# Switch to non-root user
+USER devuser
+
+# Start development server
+CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "80"]
+
+# Build stage
+FROM base AS builder
+
+# Set working directory
+WORKDIR /app
+
+# Copy application source
+COPY apps/admin .
+
+# Build the application
 RUN pnpm install --frozen-lockfile
-RUN pnpm add -D @sveltejs/adapter-static
-RUN pnpm build
+RUN pnpm run build
 
-# Production stage with nginx
-FROM nginx:alpine AS production
+# Production stage
+FROM caddy:2.10-alpine AS production
 
-# 빌드된 파일을 nginx로 복사
-COPY --from=build /app/apps/admin/build /usr/share/nginx/html
+# Install dumb-init for proper signal handling
+RUN apk update && apk add dumb-init
 
-# nginx 설정 (SPA용)
-RUN echo 'server { \
-    listen 80; \
-    server_name localhost; \
-    root /usr/share/nginx/html; \
-    index index.html; \
-    location / { \
-        try_files $uri $uri/ /index.html; \
-    } \
-}' > /etc/nginx/conf.d/default.conf
+# Create non-root user
+RUN adduser -D -u 1001 -s /bin/sh caddyadmin
+RUN chown -R caddyadmin:caddyadmin /config/caddy /data/caddy
 
-EXPOSE 80
+# Set working directory
+WORKDIR /app
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY --chown=caddyadmin:caddyadmin apps/admin/Caddyfile /etc/caddy/Caddyfile
+
+# Copy built application from builder
+COPY --from=builder --chown=caddyadmin:caddyadmin /app/build ./build
+
+# Switch to non-root user
+USER caddyadmin
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:80/health || exit 1
+
+# Use dumb-init to handle signals properly
+ENTRYPOINT ["dumb-init", "--"]
+
+# Start the application
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

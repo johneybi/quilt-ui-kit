@@ -1,11 +1,13 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
-    import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card/index.js';
+    import { Card, CardHeader, CardTitle } from '$lib/components/ui/card/index.js';
     import { Badge } from '$lib/components/ui/badge/index.js';
     import { Button } from '$lib/components/ui/button/index.js';
     import type { PageData } from './$types.js';
     import { NeoKeyButton } from '$lib/components/ui/neo-key-button/index.js';
     import Heart from '@lucide/svelte/icons/heart';
+    import { CommentThread } from '$lib/components/community';
+    import type { CommunityComment } from '$lib/community/types';
 
     let { data }: { data: PageData } = $props();
 
@@ -27,6 +29,19 @@
     }
 
     let isLiked = $state(false);
+    let comments = $derived(
+        data.comments.items.map(
+            (comment): CommunityComment => ({
+                id: String(comment.id),
+                author: comment.author,
+                content: comment.content,
+                createdAt: comment.created_at,
+                likes: comment.likes,
+                depth: comment.depth,
+                isAuthor: comment.author_id === data.post.author_id
+            })
+        )
+    );
 </script>
 
 <svelte:head>
@@ -41,12 +56,12 @@
     </div>
 
     <!-- 게시글 헤더 -->
-    <Card class="bg-background ">
+    <Card class="bg-background mb-6">
         <CardHeader class="space-y-3">
             <div>
                 {#if data.post.tags && data.post.tags.length > 0}
                     <div class="mb-3 flex flex-wrap gap-2">
-                        {#each data.post.tags as tag}
+                        {#each data.post.tags as tag, i (i)}
                             <Badge variant="secondary">{tag}</Badge>
                         {/each}
                     </div>
@@ -84,7 +99,7 @@
 
             {#if data.post.images && data.post.images.length > 0}
                 <div class="mt-6 grid gap-4">
-                    {#each data.post.images as image}
+                    {#each data.post.images as image, i (i)}
                         <img
                             src={image}
                             alt="게시글 이미지"
@@ -94,17 +109,17 @@
                     {/each}
                 </div>
             {/if}
-            <div class="mt-8 mb-3">
-                <div class="border border-border flex w-fit items-center rounded-[7px]">
+            <div class="mb-3 mt-8">
+                <div class="border-border flex w-fit items-center rounded-[7px] border">
                     <NeoKeyButton
                         bind:liked={isLiked}
                         size="sm"
                         class="text-dusty-700 justify-start"
                     >
                         {#if isLiked}
-                            <Heart class="fill-red-500 text-red-500 !h-6 !w-6" />
+                            <Heart class="!h-6 !w-6 fill-red-500 text-red-500" />
                         {:else}
-                            <Heart class="!h-6 !w-6 dark:text-dusty-400" />
+                            <Heart class="dark:text-dusty-400 !h-6 !w-6" />
                         {/if}
                     </NeoKeyButton>
                     <!-- 좋아요 개수 -->
@@ -136,11 +151,15 @@
             마지막 수정: {formatDate(data.post.updated_at)}
         </p>
     {/if}
-</div>
 
-<style>
-    .prose {
-        font-size: 1rem;
-        line-height: 1.75;
-    }
-</style>
+    <Card class="bg-background">
+        <CardHeader>
+            <h2 class="text-base font-medium">
+                댓글 <span class="text-secondary-foreground text-sm"
+                    >{data.post.comments_count}</span
+                >
+            </h2>
+            <CommentThread {comments} />
+        </CardHeader>
+    </Card>
+</div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
+    import { onMount, type Snippet } from 'svelte';
     import Search from '@lucide/svelte/icons/search';
     import User from '@lucide/svelte/icons/user';
     import Bell from '@lucide/svelte/icons/bell';
@@ -11,12 +11,32 @@
     import Moon from '@lucide/svelte/icons/moon';
     import Logo from '$lib/assets/logo.svg';
     import AlignJustify from '@lucide/svelte/icons/align-justify';
+    import Sidebar from './sidebar.svelte';
+    import Blocks from '@lucide/svelte/icons/blocks';
+    import { theme, setTheme } from '$lib/stores/theme.svelte';
+
+    let {
+        navigation,
+        drawerContent,
+        surface = 'background',
+        persistent = false,
+        communityControls = true,
+        menuLabel = '추가 메뉴',
+        drawerTitle = '추가 메뉴'
+    }: {
+        navigation?: Snippet;
+        drawerContent?: Snippet<[close: () => void]>;
+        surface?: 'background' | 'chrome';
+        persistent?: boolean;
+        communityControls?: boolean;
+        menuLabel?: string;
+        drawerTitle?: string;
+    } = $props();
 
     // 스크롤 상태 관리
     let isHeaderVisible = $state(true);
     let lastScrollY = $state(0);
     let isDrawerOpen = $state(false);
-    let isDarkMode = $state(false);
     let isScrolled = $state(false);
 
     // 스크롤 이벤트 핸들러
@@ -45,8 +65,7 @@
 
     // 다크모드 토글
     function toggleDarkMode() {
-        isDarkMode = !isDarkMode;
-        document.documentElement.classList.toggle('dark');
+        setTheme(theme.dark ? 'light' : 'dark');
     }
 
     // 컴포넌트 마운트 시 스크롤 이벤트 등록
@@ -59,37 +78,67 @@
     });
 </script>
 
+<svelte:window
+    onkeydown={(event) => {
+        if (event.key === 'Escape' && isDrawerOpen) isDrawerOpen = false;
+    }}
+/>
+
 <header
-    class="bg-background border-border fixed left-0 right-0 top-0 z-50 transition-transform duration-300 ease-in-out"
-    class:translate-y-0={isHeaderVisible}
-    class:-translate-y-full={!isHeaderVisible}
-    class:shadow-sm={isScrolled}
-    class:border-b={isScrolled}
+    class="border-border fixed left-0 right-0 top-0 z-50 transition-transform duration-300 ease-in-out {surface ===
+    'chrome'
+        ? 'navigation-glass'
+        : 'bg-background'}"
+    class:translate-y-0={persistent || isHeaderVisible}
+    class:-translate-y-full={!persistent && !isHeaderVisible}
+    class:shadow-sm={isScrolled && !persistent}
+    class:border-b={isScrolled && !persistent}
 >
     <div class="container mx-auto flex h-12 items-center justify-between md:h-16">
         <!-- 로고 -->
         <div class="flex items-center">
-            <a href="/" class="flex items-center">
-                <img src={Logo} alt="logo" class="h-6" />
+            <!-- 햄버거 메뉴 (추가 메뉴) - 2xl 미만에서 보임 -->
+            <button
+                onclick={toggleDrawer}
+                class="hover:bg-dusty-100 dark:hover:bg-dusty-800 mr-3 block rounded-lg pe-2 ps-4 transition-colors md:-ml-1 md:ps-0 {persistent
+                    ? 'lg:hidden'
+                    : '2xl:hidden'}"
+                aria-label={menuLabel}
+                aria-expanded={isDrawerOpen}
+                aria-controls="header-drawer"
+            >
+                <AlignJustify class="text-dusty-600 dark:text-dusty-400 h-6 w-6" />
+            </button>
+            <a href="/" class="flex min-h-11 items-center">
+                <img src={Logo} alt="Quilt" class="h-6 w-auto md:h-8" />
             </a>
         </div>
 
         <!-- 데스크톱 네비게이션 -->
-        <nav class="hidden items-center space-x-8 md:flex">
-            <a
-                href="/"
-                class="flex items-center text-dusty-700 transition-colors hover:text-blue-600 dark:text-dusty-300"
-            >
-                <Home class="mr-2 h-5 w-5" />
-                홈
-            </a>
-            <a
-                href="/free"
-                class="flex items-center text-dusty-700 transition-colors hover:text-blue-600 dark:text-dusty-300"
-            >
-                <Rss class="mr-2 h-5 w-5" />
-                피드
-            </a>
+        <nav aria-label="상단 네비게이션" class="hidden items-center space-x-8 md:flex">
+            {#if navigation}
+                {@render navigation()}
+            {:else}
+                <a
+                    href="/design-system"
+                    class="text-dusty-700 dark:text-dusty-300 flex items-center gap-2 transition-colors hover:text-blue-600"
+                    ><Blocks class="h-5 w-5" />디자인시스템</a
+                >
+                <a
+                    href="/"
+                    class="text-dusty-700 dark:text-dusty-300 flex items-center transition-colors hover:text-blue-600"
+                >
+                    <Home class="mr-2 h-5 w-5" />
+                    홈
+                </a>
+                <a
+                    href="/free"
+                    class="text-dusty-700 dark:text-dusty-300 flex items-center transition-colors hover:text-blue-600"
+                >
+                    <Rss class="mr-2 h-5 w-5" />
+                    피드
+                </a>
+            {/if}
         </nav>
 
         <!-- 우측 아이콘 버튼들 -->
@@ -97,48 +146,52 @@
             <!-- 다크모드 토글 -->
             <button
                 onclick={toggleDarkMode}
-                class="rounded-lg p-2 transition-colors hover:bg-dusty-100 dark:hover:bg-dusty-800"
+                class="hover:bg-dusty-100 dark:hover:bg-dusty-800 rounded-lg p-2 transition-colors"
                 aria-label="다크모드 전환"
             >
-                {#if isDarkMode}
+                {#if theme.dark}
                     <Sun class="h-5 w-5 text-yellow-500" />
                 {:else}
-                    <Moon class="h-5 w-5 text-dusty-600 dark:text-dusty-400" />
+                    <Moon class="text-dusty-600 dark:text-dusty-400 h-5 w-5" />
                 {/if}
             </button>
 
-            <!-- 검색 아이콘 -->
-            <button
-                class="rounded-lg p-2 transition-colors hover:bg-dusty-100 dark:hover:bg-dusty-800"
-                aria-label="검색"
-            >
-                <Search class="h-5 w-5 text-dusty-600 dark:text-dusty-400" />
-            </button>
+            {#if communityControls}
+                <!-- 검색 아이콘 -->
+                <button
+                    class="hover:bg-dusty-100 dark:hover:bg-dusty-800 rounded-lg p-2 transition-colors"
+                    aria-label="검색"
+                >
+                    <Search class="text-dusty-600 dark:text-dusty-400 h-5 w-5" />
+                </button>
 
-            <!-- 사용자 아이콘 (로그인/프로필) -->
-            <button
-                class="rounded-lg p-2 transition-colors hover:bg-dusty-100 dark:hover:bg-dusty-800"
-                aria-label="사용자 메뉴"
-            >
-                <User class="h-5 w-5 text-blue-600 dark:text-blue-400" />
-            </button>
+                <!-- 사용자 아이콘 (로그인/프로필) -->
+                <button
+                    class="hover:bg-dusty-100 dark:hover:bg-dusty-800 rounded-lg p-2 transition-colors"
+                    aria-label="사용자 메뉴"
+                >
+                    <User class="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                </button>
 
-            <!-- 알림 아이콘 -->
-            <button
-                class="rounded-lg p-2 transition-colors hover:bg-dusty-100 dark:hover:bg-dusty-800"
-                aria-label="알림"
-            >
-                <Bell class="h-5 w-5 text-dusty-600 dark:text-dusty-400" />
-            </button>
+                <!-- 알림 아이콘 -->
+                <button
+                    class="hover:bg-dusty-100 dark:hover:bg-dusty-800 rounded-lg p-2 transition-colors"
+                    aria-label="알림"
+                >
+                    <Bell class="text-dusty-600 dark:text-dusty-400 h-5 w-5" />
+                </button>
+            {/if}
 
             <!-- 햄버거 메뉴 (추가 메뉴) -->
-            <button
-                onclick={toggleDrawer}
-                class="rounded-lg p-2 transition-colors hover:bg-dusty-100 dark:hover:bg-dusty-800 2xl:block hidden "
-                aria-label="추가 메뉴"
-            >
-                <Menu class="h-5 w-5 text-dusty-600 dark:text-dusty-400" />
-            </button>
+            {#if !persistent}
+                <button
+                    onclick={toggleDrawer}
+                    class="hover:bg-dusty-100 dark:hover:bg-dusty-800 hidden rounded-lg p-2 transition-colors 2xl:block"
+                    aria-label="추가 메뉴"
+                >
+                    <Menu class="text-dusty-600 dark:text-dusty-400 h-5 w-5" />
+                </button>
+            {/if}
         </div>
     </div>
 </header>
@@ -156,31 +209,42 @@
 
 <!-- 드로워 메뉴 (항상 DOM에 존재, 위치만 변경) -->
 <div
-    class="fixed bottom-0 right-0 top-0 z-50 w-80 transform bg-white shadow-xl transition-transform duration-300 ease-in-out dark:bg-dusty-900"
+    id="header-drawer"
+    inert={!isDrawerOpen}
+    class="fixed bottom-0 right-0 top-0 z-50 w-80 max-w-full transform overflow-y-auto shadow-xl transition-transform duration-300 ease-in-out {surface ===
+    'chrome'
+        ? 'navigation-glass navigation-drawer'
+        : 'dark:bg-dusty-900 bg-white'}"
     class:translate-x-full={!isDrawerOpen}
     class:translate-x-0={isDrawerOpen}
 >
     <div class="p-6">
         <div class="mb-8 flex items-center justify-between">
-            <h2 class="text-xl font-bold text-dusty-900 dark:text-white">추가 메뉴</h2>
+            <h2 class="text-dusty-900 text-xl font-bold dark:text-white">{drawerTitle}</h2>
             <button
                 onclick={toggleDrawer}
-                class="rounded-lg p-2 transition-colors hover:bg-dusty-100 dark:hover:bg-dusty-800"
+                class="hover:bg-dusty-100 dark:hover:bg-dusty-800 rounded-lg p-2 transition-colors"
                 aria-label="메뉴 닫기"
             >
-                <X class="h-6 w-6 text-dusty-600 dark:text-dusty-400" />
+                <X class="text-dusty-600 dark:text-dusty-400 h-6 w-6" />
             </button>
         </div>
 
-        <!-- 빈 메뉴 영역 -->
-        <div class="flex h-64 items-center justify-center text-dusty-500 dark:text-dusty-400">
-            <p class="text-center">
-                추가 메뉴<br />
-                <span class="text-sm">곧 추가될 예정입니다.</span>
-            </p>
+        <!-- 사이드바 메뉴 -->
+        <div class="overflow-y-auto">
+            {#if drawerContent}
+                {@render drawerContent(() => (isDrawerOpen = false))}
+            {:else}
+                <a
+                    href="/design-system"
+                    class="text-brand mb-4 flex min-h-11 items-center gap-2"
+                    onclick={() => (isDrawerOpen = false)}><Blocks class="size-4" />디자인시스템</a
+                >
+                <Sidebar />
+            {/if}
         </div>
     </div>
 </div>
 
 <!-- 헤더 높이만큼 상단 패딩 추가 -->
-<div class="sm:h-16 h-12"></div>
+<div class="h-12 md:h-16"></div>

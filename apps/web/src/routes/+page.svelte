@@ -1,43 +1,40 @@
 <script lang="ts">
-    // 스크롤 테스트용 아이템 배열 생성
-    let items = $state(Array.from({ length: 10 }, (_, i) => i + 1));
+    import { RecommendedPosts } from '$lib/components/features/recommended';
+    import { NewBoard } from '$lib/components/features/new-board';
+    import { EconomyTabs } from '$lib/components/features/economy';
+    import { GalleryGrid } from '$lib/components/features/gallery';
+    import { GroupTabs } from '$lib/components/features/group';
+    import { AdSlot } from '$lib/components/ui/ad-slot';
 </script>
 
-<div class="flex flex-col gap-4">
+<div class="space-y-4">
+    <!-- index-head: 상단 광고 -->
+    <AdSlot position="index-head" height="90px" />
 
-    <div class="flex-col items-center justify-center rounded-md bg-background p-6 border border-border">
+    <!-- 추천 글 위젯 -->
+    <RecommendedPosts />
 
-        <h1 class="mb-4 text-2xl font-bold">스크롤 테스트</h1>
-        {#each items as item}
-            <p class="py-2">스크롤 테스트 중입니다. #{item}</p>
-        {/each}
+    <!-- index-top: 추천글 하단 광고 -->
+    <AdSlot position="index-top" height="90px" />
+
+    <!-- 새로운 소식 & 알뜰구매 (2열 그리드) -->
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <NewBoard />
+        <EconomyTabs />
     </div>
 
-    <div class="flex-col items-center justify-center rounded-md bg-background p-6 border border-border">
-        <h1 class="mb-4 text-2xl font-bold">스크롤 테스트</h1>
-        {#each items as item}
-            <p class="py-2">스크롤 테스트 중입니다. #{item}</p>
-        {/each}
-    </div>
+    <!-- index-middle-1: 중간 광고 1 -->
+    <AdSlot position="index-middle-1" height="90px" />
 
-    <div class="flex-col items-center justify-center rounded-md bg-background p-6 border border-border">
-        <h1 class="mb-4 text-2xl font-bold">스크롤 테스트</h1>
-        {#each items as item}
-            <p class="py-2">스크롤 테스트 중입니다. #{item}</p>
-        {/each}
-    </div>
+    <!-- 갤러리 -->
+    <GalleryGrid />
 
-    <div class="flex-col items-center justify-center rounded-md bg-background p-6 border border-border">
-        <h1 class="mb-4 text-2xl font-bold">스크롤 테스트</h1>
-        {#each items as item}
-            <p class="py-2">스크롤 테스트 중입니다. #{item}</p>
-        {/each}
-    </div>
+    <!-- index-middle-2: 중간 광고 2 -->
+    <AdSlot position="index-middle-2" height="90px" />
 
-    <div class="flex-col items-center justify-center rounded-md bg-background p-6 border border-border">
-        <h1 class="mb-4 text-2xl font-bold">스크롤 테스트</h1>
-        {#each items as item}
-            <p class="py-2">스크롤 테스트 중입니다. #{item}</p>
-        {/each}
-    </div>
+    <!-- 소모임 추천글 -->
+    <GroupTabs />
+
+    <!-- index-bottom: 하단 광고 -->
+    <AdSlot position="index-bottom" height="90px" />
 </div>
