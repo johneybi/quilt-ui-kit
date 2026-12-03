@@ -6,7 +6,7 @@ Quilt는 Svelte 5로 구현한 디자인 시스템입니다. 현재 커뮤니티
 
 ## 로컬 개발
 
-Node.js는 `.nvmrc`의 24.11.1, pnpm은 루트 `package.json`의 9.15.9를 기준으로 합니다. 저장소 루트에서 Corepack을 활성화한 뒤 `pnpm --version`이 `9.15.9`인지 확인합니다.
+Node.js는 `.nvmrc`의 24.11.1, pnpm은 루트 `package.json`의 10.34.9를 기준으로 합니다. 저장소 루트에서 Corepack을 활성화한 뒤 `pnpm --version`이 `10.34.9`인지 확인합니다.
 
 ```bash
 corepack enable
@@ -34,7 +34,7 @@ pnpm --filter web run test:e2e
 pnpm --filter web run build
 ```
 
-특정 브라우저 테스트만 실행할 때는 `pnpm --filter web run test:e2e e2e/design-system.test.ts` 또는 `pnpm --filter web run test:e2e e2e/demo.test.ts`를 사용합니다. 의존성 변경은 루트 `pnpm-lock.yaml`에만 기록합니다.
+특정 브라우저 테스트만 실행할 때는 `pnpm --filter web run test:e2e e2e/design-system.test.ts` 또는 `pnpm --filter web run test:e2e e2e/demo.test.ts`를 사용합니다. 의존성 변경은 루트 `pnpm-lock.yaml`에만 기록합니다. 새 버전은 공개된 지 7일이 지난 뒤 선택합니다.
 
 ## Tech Stack
 

@@ -208,7 +208,9 @@ Theme Studio에서 팔레트, 반경, 밀도와 탐색 방식을 조절하고 CS
 
 ### 패키지 관리와 실행
 
-루트 `package.json`의 `packageManager`에 pnpm 9.15.9를 고정한다. 로컬과 Docker는 Corepack으로, [CI](../.github/workflows/ci.yml)는 `pnpm/action-setup`으로 이 값을 읽는다. 의존성을 바꿀 때 해당 manifest와 루트 `pnpm-lock.yaml`을 함께 갱신한다. 두 앱의 설치와 빌드는 `--frozen-lockfile`로 검증한다.
+루트 `package.json`의 `packageManager`에 pnpm 10.34.9를 고정한다. 로컬과 Docker는 Corepack으로, [CI](../.github/workflows/ci.yml)는 `pnpm/action-setup`으로 이 값을 읽는다. 의존성을 바꿀 때 해당 manifest와 루트 `pnpm-lock.yaml`을 함께 갱신한다. 두 앱의 설치와 빌드는 `--frozen-lockfile`로 검증한다.
+
+2026-12-04에 패키지 공개 후 7일 대기, 간접 의존성의 외부 소스 제한, 배포 신뢰 수준 하락 방지를 적용하기 위해 pnpm 9에서 10.34.9로 전환했다. 설정은 `pnpm-workspace.yaml`에 둔다.
 
 저장소 루트에서 다음 순서로 검증한다. Playwright 브라우저 설치는 새 환경에서 한 번 실행한다.
 

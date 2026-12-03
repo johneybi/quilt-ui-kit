@@ -11,7 +11,7 @@ Quilt는 Svelte 5, SvelteKit 3와 TypeScript 기반의 모노레포입니다. �
 ### 개발 환경 실행
 
 ```bash
-# 루트 packageManager에 지정한 pnpm 9.15.9 사용
+# 루트 packageManager에 지정한 pnpm 10.34.9 사용
 corepack enable
 pnpm install --frozen-lockfile
 pnpm --filter web run dev
