@@ -14,7 +14,7 @@
     bind:this={ref}
     data-slot="card"
     class={cn(
-        'bg-card text-card-foreground flex flex-col gap-6 rounded-xl py-3 shadow-sm',
+        'bg-card text-card-foreground gap-(--card-gap) flex flex-col rounded-xl py-[calc(var(--card-padding)/2)] shadow-sm',
         className
     )}
     {...restProps}

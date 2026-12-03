@@ -4,6 +4,7 @@ export const designNavigation = [
         title: '스타일',
         items: [
             { id: 'foundations', label: '색상 토큰' },
+            { id: 'themes', label: '테마 비교' },
             { id: 'typography', label: '타이포그래피' },
             { id: 'layout', label: '간격과 레이아웃' }
         ]
