@@ -25,7 +25,7 @@
 
 <!-- AI 트렌드 분석 카드 - ang-gnu 스타일 재현 -->
 <div
-    class="border-border group relative mb-3 flex items-center gap-3 overflow-hidden rounded-xl border bg-gradient-to-r from-amber-50/50 to-orange-50/30 p-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md dark:from-slate-800/50 dark:to-slate-900/30"
+    class="border-border group relative mb-3 flex items-center gap-3 overflow-hidden rounded-xl border bg-gradient-to-r from-amber-50/50 to-orange-50/30 p-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md dark:from-neutral-800/50 dark:to-neutral-900/30"
     role="region"
     aria-label="AI 트렌드 분석"
 >

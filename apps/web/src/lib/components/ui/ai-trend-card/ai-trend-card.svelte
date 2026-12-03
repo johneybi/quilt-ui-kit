@@ -121,7 +121,7 @@
                     <div class="flex flex-wrap gap-1">
                         {#each keywords as keyword (keyword)}
                             <span
-                                class="inline-flex items-center rounded-full bg-amber-400 px-2 py-0.5 text-xs font-medium text-slate-900"
+                                class="inline-flex items-center rounded-full bg-amber-400 px-2 py-0.5 text-xs font-medium text-neutral-900"
                             >
                                 #{keyword}
                             </span>

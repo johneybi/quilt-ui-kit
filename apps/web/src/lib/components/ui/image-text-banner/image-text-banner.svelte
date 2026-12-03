@@ -97,11 +97,11 @@
         <div class="grid grid-cols-2 gap-2">
             {#each [1, 2, 3, 4] as idx (idx)}
                 <div
-                    class="animate-pulse rounded-lg border-2 border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
+                    class="animate-pulse rounded-lg border-2 border-neutral-200 bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800"
                 >
-                    <div class="h-[80px] bg-slate-200 dark:bg-slate-700"></div>
+                    <div class="h-[80px] bg-neutral-200 dark:bg-neutral-700"></div>
                     <div class="p-2">
-                        <div class="h-3 w-2/3 rounded bg-slate-200 dark:bg-slate-600"></div>
+                        <div class="h-3 w-2/3 rounded bg-neutral-200 dark:bg-neutral-600"></div>
                     </div>
                 </div>
             {/each}
@@ -110,7 +110,7 @@
         <div class="grid grid-cols-2 gap-2">
             {#each banners.slice(0, 4) as banner (banner.id)}
                 <article
-                    class="overflow-hidden rounded-lg border-2 border-blue-100 bg-white transition-transform hover:-translate-y-0.5 hover:border-blue-400 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-500"
+                    class="overflow-hidden rounded-lg border-2 border-blue-100 bg-white transition-transform hover:-translate-y-0.5 hover:border-blue-400 dark:border-neutral-700 dark:bg-neutral-800 dark:hover:border-blue-500"
                 >
                     <a
                         href={banner.landingUrl}
@@ -128,14 +128,14 @@
                                     loading="lazy"
                                 />
                                 <figcaption
-                                    class="truncate bg-white px-2 py-1.5 text-center text-xs text-blue-600 dark:bg-slate-800 dark:text-blue-400"
+                                    class="truncate bg-white px-2 py-1.5 text-center text-xs text-blue-600 dark:bg-neutral-800 dark:text-blue-400"
                                 >
                                     {banner.altText || '광고'}
                                 </figcaption>
                             </figure>
                         {:else}
                             <div
-                                class="flex h-[80px] items-center justify-center bg-slate-50 p-2 dark:bg-slate-700"
+                                class="flex h-[80px] items-center justify-center bg-neutral-50 p-2 dark:bg-neutral-700"
                             >
                                 <span class="text-center text-xs text-blue-600 dark:text-blue-400">
                                     {banner.altText || '광고'}
@@ -149,9 +149,9 @@
     {:else}
         <!-- 빈 상태 -->
         <div
-            class="rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center dark:border-slate-600 dark:bg-slate-800"
+            class="rounded-lg border-2 border-dashed border-neutral-300 bg-neutral-50 p-4 text-center dark:border-neutral-600 dark:bg-neutral-800"
         >
-            <span class="text-xs text-slate-400">광고 영역</span>
+            <span class="text-xs text-neutral-400">광고 영역</span>
         </div>
     {/if}
 </div>

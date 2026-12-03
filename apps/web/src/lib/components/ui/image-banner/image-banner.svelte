@@ -159,11 +159,11 @@
     {#if loading}
         <!-- 로딩 플레이스홀더 -->
         <div
-            class="flex animate-pulse items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800"
+            class="flex animate-pulse items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-800"
             style="min-height: {height};"
         >
             <svg
-                class="h-8 w-8 text-slate-300 dark:text-slate-600"
+                class="h-8 w-8 text-neutral-300 dark:text-neutral-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -221,10 +221,10 @@
     {:else}
         <!-- 빈 상태 플레이스홀더 -->
         <div
-            class="flex items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 dark:border-slate-600 dark:bg-slate-800"
+            class="flex items-center justify-center rounded-lg border-2 border-dashed border-neutral-300 bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800"
             style="min-height: {height};"
         >
-            <div class="flex flex-col items-center gap-2 text-slate-400 dark:text-slate-500">
+            <div class="flex flex-col items-center gap-2 text-neutral-400 dark:text-neutral-500">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                         stroke-linecap="round"

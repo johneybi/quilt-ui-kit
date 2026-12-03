@@ -13,7 +13,11 @@
                     'bg-subtle text-secondary-foreground border-transparent hover:bg-secondary/80',
                 destructive:
                     'bg-destructive text-destructive-foreground border-transparent shadow hover:bg-destructive/80',
-                outline: 'text-foreground'
+                outline: 'text-foreground',
+                info: 'bg-info-subtle text-info border-transparent',
+                success: 'bg-success-subtle text-success border-transparent',
+                warning: 'bg-warning-subtle text-warning border-transparent',
+                brand: 'bg-brand-subtle text-brand border-transparent'
             }
         },
         defaultVariants: {
@@ -23,7 +27,7 @@
 
     export type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
 
-    export type BadgeProps = WithElementRef<HTMLAttributes<HTMLDivElement>> & {
+    export type BadgeProps = WithElementRef<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> & {
         variant?: BadgeVariant;
     };
 </script>
@@ -38,6 +42,6 @@
     }: BadgeProps = $props();
 </script>
 
-<div bind:this={ref} class={cn(badgeVariants({ variant }), className)} {...restProps}>
+<span bind:this={ref} class={cn(badgeVariants({ variant }), className)} {...restProps}>
     {@render children?.()}
-</div>
+</span>

@@ -40,9 +40,11 @@
 </script>
 
 <Card class="gap-0">
-    <CardHeader class="flex flex-row items-center justify-between space-y-0 px-4 py-2.5">
+    <CardHeader
+        class="flex flex-row flex-wrap items-center justify-between gap-2 space-y-0 px-4 py-2.5 md:flex-nowrap md:gap-1.5"
+    >
         <GroupHeader />
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <GroupTabs bind:activeTab onTabChange={handleTabChange} />
             <a
                 href="/bbs/group.php?gr_id=group"

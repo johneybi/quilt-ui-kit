@@ -135,7 +135,7 @@
     {#if isExpandedMode}
         <div class="mb-3 flex items-center justify-between">
             <h3
-                class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                class="flex items-center gap-2 text-sm font-semibold text-neutral-700 dark:text-neutral-300"
             >
                 <Youtube class="h-4 w-4 text-red-500" />
                 다모앙 팟캐스트
@@ -143,7 +143,7 @@
             {#if hasStartedPlaying}
                 <button
                     onclick={handleMinimize}
-                    class="rounded p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700"
+                    class="rounded p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-600 dark:hover:bg-neutral-700"
                     aria-label="미니 플레이어로"
                     title="미니 플레이어로 전환"
                 >
@@ -155,7 +155,7 @@
 
     <!-- YouTube iframe -->
     <div
-        class="aspect-video w-full overflow-hidden rounded-lg bg-slate-900"
+        class="aspect-video w-full overflow-hidden rounded-lg bg-neutral-900"
         class:mini-iframe={showMiniPlayer}
     >
         <iframe
@@ -174,7 +174,7 @@
             href={CHANNEL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-2 flex items-center justify-center gap-1 text-xs text-slate-500 hover:text-red-500 dark:text-slate-400"
+            class="mt-2 flex items-center justify-center gap-1 text-xs text-neutral-500 hover:text-red-500 dark:text-neutral-400"
         >
             <span>채널 바로가기</span>
             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -192,7 +192,7 @@
 <!-- 미니 플레이어 컨테이너 (하단 고정) -->
 {#if showMiniPlayer}
     <div
-        class="fixed bottom-0 left-0 right-0 z-[60] border-t border-slate-200 bg-white/95 shadow-lg backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/95"
+        class="fixed bottom-0 left-0 right-0 z-[60] border-t border-neutral-200 bg-white/95 shadow-lg backdrop-blur-sm dark:border-neutral-700 dark:bg-neutral-900/95"
     >
         <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2">
             <!-- 플레이어가 여기로 이동됨 (CSS로 위치 조정) -->
@@ -205,14 +205,14 @@
 
             <!-- 제목 -->
             <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-medium text-slate-700 dark:text-slate-200">
+                <p class="truncate text-sm font-medium text-neutral-700 dark:text-neutral-200">
                     다모앙 팟캐스트
                 </p>
                 <a
                     href={CHANNEL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex items-center gap-1 text-xs text-slate-500 hover:text-red-500 dark:text-slate-400"
+                    class="flex items-center gap-1 text-xs text-neutral-500 hover:text-red-500 dark:text-neutral-400"
                 >
                     <Youtube class="h-3 w-3" />
                     <span>채널 바로가기</span>
@@ -223,7 +223,7 @@
             <div class="flex items-center gap-1">
                 <button
                     onclick={handleExpand}
-                    class="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                    class="rounded-lg p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:text-neutral-400 dark:hover:bg-neutral-800"
                     aria-label="확장"
                     title="사이드바에서 보기"
                 >
@@ -231,7 +231,7 @@
                 </button>
                 <button
                     onclick={handleClose}
-                    class="rounded-lg p-2 text-slate-500 transition-colors hover:bg-red-100 hover:text-red-500 dark:hover:bg-red-900/30"
+                    class="rounded-lg p-2 text-neutral-500 transition-colors hover:bg-red-100 hover:text-red-500 dark:hover:bg-red-900/30"
                     aria-label="닫기"
                     title="플레이어 닫기"
                 >

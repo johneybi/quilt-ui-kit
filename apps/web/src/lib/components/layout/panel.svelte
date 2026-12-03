@@ -53,9 +53,9 @@
 <div class="flex flex-col gap-4 p-4">
     <!-- 공지사항 -->
     <div
-        class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800"
+        class="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-800"
     >
-        <h3 class="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <h3 class="mb-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
             <svg class="mr-1 inline h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                     stroke-linecap="round"
@@ -66,7 +66,7 @@
             </svg>
             공지사항
         </h3>
-        <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+        <ul class="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
             <li class="truncate">• 서비스 점검 안내</li>
             <li class="truncate">• 새로운 기능 업데이트</li>
             <li class="truncate">• 커뮤니티 가이드라인</li>
@@ -76,7 +76,7 @@
     <!-- 다모앙 팟캐스트 (PodcastPlayer가 여기로 이동됨) -->
     <div
         id="podcast-sidebar-anchor"
-        class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800"
+        class="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-800"
     >
         <!-- PodcastPlayer 컴포넌트가 이 위치에 렌더링됨 -->
     </div>
@@ -84,7 +84,7 @@
     <!-- 자체 배너 - side-banner (ImageBanner) -->
     <div>
         <div class="mb-2 flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500">AD</span>
+            <span class="text-xs font-medium text-neutral-500">AD</span>
         </div>
         <ImageBanner
             position="sidebar"
@@ -99,16 +99,16 @@
     <!-- 이미지+텍스트 배너 (2x2 그리드) -->
     <div>
         <div class="mb-2 flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500">AD</span>
+            <span class="text-xs font-medium text-neutral-500">AD</span>
         </div>
         <ImageTextBanner position="side-image-text-banner" />
     </div>
 
     <!-- 나눔 게시판 위젯 (wr-giving) -->
     <div
-        class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800"
+        class="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-700 dark:bg-neutral-800"
     >
-        <h3 class="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <h3 class="mb-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
             <svg class="mr-1 inline h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                     stroke-linecap="round"
@@ -119,7 +119,7 @@
             </svg>
             나눔 게시판
         </h3>
-        <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+        <ul class="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
             <li class="hover:text-primary cursor-pointer truncate">
                 • [진행중] 연말 특별 나눔 이벤트
             </li>
@@ -136,10 +136,10 @@
         <!-- Square 배너 (280×280) -->
         <div>
             <div class="mb-2 flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Sponsored</span>
+                <span class="text-xs font-medium text-neutral-500">Sponsored</span>
             </div>
             <div
-                class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800"
+                class="overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-800"
             >
                 {#if adsenseLoaded}
                     <ins
@@ -151,9 +151,9 @@
                     ></ins>
                 {:else}
                     <div
-                        class="flex h-[280px] w-[280px] animate-pulse items-center justify-center bg-slate-100 dark:bg-slate-700"
+                        class="flex h-[280px] w-[280px] animate-pulse items-center justify-center bg-neutral-100 dark:bg-neutral-700"
                     >
-                        <span class="text-xs text-slate-400">Loading...</span>
+                        <span class="text-xs text-neutral-400">Loading...</span>
                     </div>
                 {/if}
             </div>
@@ -162,10 +162,10 @@
         <!-- Halfpage 배너 (280×600 Sticky) -->
         <div>
             <div class="mb-2 flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Sponsored</span>
+                <span class="text-xs font-medium text-neutral-500">Sponsored</span>
             </div>
             <div
-                class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800"
+                class="overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-800"
             >
                 {#if adsenseLoaded}
                     <ins
@@ -177,9 +177,9 @@
                     ></ins>
                 {:else}
                     <div
-                        class="flex h-[600px] w-[280px] animate-pulse items-center justify-center bg-slate-100 dark:bg-slate-700"
+                        class="flex h-[600px] w-[280px] animate-pulse items-center justify-center bg-neutral-100 dark:bg-neutral-700"
                     >
-                        <span class="text-xs text-slate-400">Loading...</span>
+                        <span class="text-xs text-neutral-400">Loading...</span>
                     </div>
                 {/if}
             </div>

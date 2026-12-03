@@ -147,10 +147,10 @@
                 ></ins>
             {:else}
                 <div
-                    class="flex animate-pulse items-center justify-center bg-slate-100 dark:bg-slate-800"
+                    class="flex animate-pulse items-center justify-center bg-neutral-100 dark:bg-neutral-800"
                     style="min-height: {height};"
                 >
-                    <span class="text-xs text-slate-400">Loading...</span>
+                    <span class="text-xs text-neutral-400">Loading...</span>
                 </div>
             {/if}
         </div>

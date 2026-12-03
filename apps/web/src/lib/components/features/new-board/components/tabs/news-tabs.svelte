@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { NewsTabId } from '$lib/api/types.js';
+    import { PillTabs } from '$lib/components/ui/pill-tabs';
 
     type Props = {
         activeTab: NewsTabId;
@@ -21,17 +22,4 @@
     }
 </script>
 
-<div class="flex gap-1">
-    {#each tabs as tab (tab.id)}
-        <button
-            type="button"
-            class="rounded-md px-2.5 py-1 text-sm font-medium transition-all duration-200 ease-out
-                {activeTab === tab.id
-                ? 'bg-primary text-primary-foreground'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
-            onclick={() => handleTabClick(tab.id)}
-        >
-            {tab.label}
-        </button>
-    {/each}
-</div>
+<PillTabs items={tabs} bind:value={activeTab} label="새로운 소식 분류" onchange={handleTabClick} />

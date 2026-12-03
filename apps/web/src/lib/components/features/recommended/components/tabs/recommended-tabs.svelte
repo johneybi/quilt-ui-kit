@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { RecommendedPeriod } from '$lib/api/types.js';
+    import { PillTabs } from '$lib/components/ui/pill-tabs';
     import { getCurrentTabVisibility } from '../../utils/index.js';
 
     let {
@@ -27,20 +28,4 @@
     }
 </script>
 
-<!-- Pill 스타일 탭 -->
-<div class="flex gap-1">
-    {#each tabs as tab (tab.id)}
-        {#if !tab.hidden}
-            <button
-                type="button"
-                class="rounded-md px-2.5 py-1 text-sm font-medium transition-all duration-200 ease-out
-                    {activeTab === tab.id
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
-                onclick={() => handleClick(tab.id)}
-            >
-                {tab.label}
-            </button>
-        {/if}
-    {/each}
-</div>
+<PillTabs items={tabs} bind:value={activeTab} label="추천 글 기간" onchange={handleClick} />

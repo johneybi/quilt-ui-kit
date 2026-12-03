@@ -3,6 +3,7 @@
     import type { GalleryPost } from '$lib/api/types.js';
     import { Card, CardHeader, CardContent } from '$lib/components/ui/card';
     import Images from '@lucide/svelte/icons/images';
+    import { WidgetHeading } from '$lib/components/ui/widget-heading';
     import ChevronRight from '@lucide/svelte/icons/chevron-right';
     import { GalleryCard } from './components';
     import { apiClient } from '$lib/api';
@@ -34,14 +35,7 @@
     <CardHeader
         class="flex flex-row flex-nowrap items-center justify-between space-y-0 px-4 py-2.5"
     >
-        <div class="flex items-center gap-2">
-            <div
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30"
-            >
-                <Images class="h-4 w-4 text-purple-500" />
-            </div>
-            <h3 class="text-foreground text-base font-semibold">갤러리</h3>
-        </div>
+        <WidgetHeading title="갤러리" icon={Images} tone="purple" />
         <a
             href="/gallery"
             rel="external"
