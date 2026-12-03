@@ -25,7 +25,7 @@
                         <div
                             class="flex min-w-0 flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4"
                         >
-                            <div class="min-w-0 flex-1">
+                            <div class="min-w-0 max-w-full flex-1">
                                 <CardTitle class="text-foreground mb-2 truncate"
                                     >{post.title}</CardTitle
                                 >

@@ -121,6 +121,7 @@
             {:else}
                 <a
                     href="/design-system"
+                    data-sveltekit-reload
                     class="text-dusty-700 dark:text-dusty-300 flex items-center gap-2 transition-colors hover:text-blue-600"
                     ><Blocks class="h-5 w-5" />디자인시스템</a
                 >
@@ -237,6 +238,7 @@
             {:else}
                 <a
                     href="/design-system"
+                    data-sveltekit-reload
                     class="text-brand mb-4 flex min-h-11 items-center gap-2"
                     onclick={() => (isDrawerOpen = false)}><Blocks class="size-4" />디자인시스템</a
                 >

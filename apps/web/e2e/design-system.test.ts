@@ -1,10 +1,36 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function expectNoHorizontalOverflow(page: Page) {
+    const dimensions = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const width = document.documentElement.clientWidth;
+        const scroll = document.documentElement.scrollWidth;
+        const overflowing =
+            scroll > width
+                ? Array.from(document.querySelectorAll('main *'))
+                      .filter((element) => element.getBoundingClientRect().right > width)
+                      .map((element) => element.tagName + '.' + element.classList.value)
+                : [];
+        return { width, scroll, overflowing };
+    });
+    expect(dimensions.scroll, dimensions.overflowing.join('\n')).toBeLessThanOrEqual(
+        dimensions.width
+    );
+}
 
 test('기존 탑·사이드 구조를 문서용으로 사용하고 오른쪽 패널을 강제하지 않는다', async ({
     page
 }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
+    // 광고가 앱 루트 밖에 추가한 프레임도 커뮤니티를 떠날 때 정리되어야 한다.
+    await page.route('https://ads.damoang.net/ad.js', (route) =>
+        route.fulfill({
+            contentType: 'application/javascript',
+            body: "const frame = document.createElement('iframe'); frame.id = 'test-ad'; document.documentElement.append(frame);"
+        })
+    );
     await page.goto('/');
+    await expect(page.locator('#test-ad')).toHaveCount(1);
     await expect(page.getByRole('heading', { name: '새로운 소식', exact: true })).toBeVisible();
     const logo = await page.locator('header img').getAttribute('src');
     const canvas = await page
@@ -73,11 +99,7 @@ test('기존 탑·사이드 구조를 문서용으로 사용하고 오른쪽 패
     );
     await page.setViewportSize({ width: 1024, height: 800 });
     await expect(page.locator('[data-slot="design-system-sidebar"]')).toBeVisible();
-    const dimensions = await page.evaluate(() => ({
-        width: document.documentElement.clientWidth,
-        scroll: document.documentElement.scrollWidth
-    }));
-    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width);
+    await expectNoHorizontalOverflow(page);
 });
 
 test('라이브러리와 테마가 표시되고 새로고침 후 테마가 유지된다', async ({ page }) => {
@@ -189,11 +211,7 @@ test('모바일에서 가로 넘침 없이 게시판을 조작할 수 있다', a
         'aria-expanded',
         'false'
     );
-    const dimensions = await page.evaluate(() => ({
-        width: document.documentElement.clientWidth,
-        scroll: document.documentElement.scrollWidth
-    }));
-    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width);
+    await expectNoHorizontalOverflow(page);
     await page
         .locator('#board-preview')
         .getByRole('button', { name: '다음 페이지', exact: true })
