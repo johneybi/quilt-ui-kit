@@ -1,12 +1,16 @@
+@import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/static/split/WantedSans.min.css');
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/static/split/WantedSans.min.css');
 @import './styles/base.css';
 @import './styles/layout.css';
 @import './styles/components.css';
 @import './styles/utilities.css';
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark {
+    @scope (.dark, [data-mode='dark']) to ([data-mode='light']) {
+        @slot;
+    }
+}
 
 :root {
     --radius: 0.625rem;
@@ -23,6 +27,11 @@
     --neutral-800: var(--color-dusty-800);
     --neutral-900: var(--color-dusty-900);
     --neutral-950: var(--color-dusty-950);
+}
+
+:root,
+[data-mode='light'] {
+    color-scheme: light;
     --background: var(--neutral-0);
     --foreground: var(--neutral-900);
     --card: var(--background);
@@ -40,8 +49,6 @@
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: var(--neutral-0);
     /* 홈의 Dusty, 파랑·초록·주황 아이콘 배지를 그대로 의미 토큰으로 연결합니다. */
-    --brand: var(--neutral-600);
-    --brand-subtle: var(--subtle-color);
     --info: var(--color-blue-600);
     --info-subtle: var(--color-blue-100);
     --success: var(--color-green-600);
@@ -56,14 +63,6 @@
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
-    --sidebar: var(--chrome);
-    --sidebar-foreground: var(--foreground);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: var(--accent);
-    --sidebar-accent-foreground: var(--accent-foreground);
-    --sidebar-border: var(--border);
-    --sidebar-ring: var(--ring);
     --canvas-color: var(--neutral-100);
     --surface: var(--background);
     --chrome: var(--neutral-50);
@@ -73,10 +72,16 @@
     --subtle-color: var(--neutral-200);
 }
 
-.dark {
+.dark,
+[data-mode='dark'] {
+    color-scheme: dark;
     --background: var(--neutral-900);
     --foreground: var(--neutral-50);
     --card: var(--neutral-800);
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --input: var(--border);
+    --chrome-blur: 20px;
     --popover: var(--neutral-800);
     --primary: var(--neutral-200);
     --primary-foreground: var(--neutral-900);
@@ -88,8 +93,6 @@
     --accent-foreground: var(--neutral-50);
     --destructive: oklch(0.704 0.191 22.216);
     --destructive-foreground: var(--neutral-950);
-    --brand: var(--neutral-300);
-    --brand-subtle: var(--subtle-color);
     --info: var(--color-blue-400);
     --info-subtle: color-mix(in oklab, var(--color-blue-900) 30%, transparent);
     --success: var(--color-green-400);
@@ -111,7 +114,64 @@
     --subtle-color: var(--neutral-800);
 }
 
+:root,
+[data-mode] {
+    --sidebar: var(--chrome);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+}
+
+:root,
+[data-palette='dusty'] {
+    --brand: light-dark(var(--neutral-600), var(--neutral-300));
+    --brand-foreground: light-dark(var(--neutral-0), var(--neutral-950));
+    --brand-subtle: light-dark(var(--neutral-200), var(--neutral-800));
+}
+
+[data-palette='olive'] {
+    --brand: light-dark(#526526, #c5da8a);
+    --brand-foreground: light-dark(#fff, #1b270e);
+    --brand-subtle: light-dark(#eaf0d9, #303b20);
+}
+
+:root,
+[data-density='default'] {
+    --control-height: 2.25rem;
+    --field-height: 2.75rem;
+    --card-padding: 1.5rem;
+    --card-gap: 1.5rem;
+    --stack-gap: 1rem;
+    --post-row-padding: 1rem;
+}
+
+[data-density='compact'] {
+    --control-height: 2rem;
+    --field-height: 2.5rem;
+    --card-padding: 1rem;
+    --card-gap: 1rem;
+    --stack-gap: 0.75rem;
+    --post-row-padding: 0.625rem;
+}
+
+[data-density='comfortable'] {
+    --control-height: 2.75rem;
+    --field-height: 3rem;
+    --card-padding: 2rem;
+    --card-gap: 2rem;
+    --stack-gap: 1.25rem;
+    --post-row-padding: 1rem;
+}
+
 @theme {
+    --text-quilt-page: 2rem;
+    --text-quilt-section: 1.375rem;
+    --text-quilt-card: 1.125rem;
+    --text-quilt-metric: 2rem;
     /* Dusty 색상 팔레트 */
     --color-dusty-50: hsl(200 8% 98%);
     --color-dusty-100: hsl(195 6% 95%);
@@ -172,6 +232,7 @@
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);
     --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
     --color-brand-subtle: var(--brand-subtle);
     --color-info: var(--info);
     --color-info-subtle: var(--info-subtle);

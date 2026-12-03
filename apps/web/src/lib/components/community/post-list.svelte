@@ -7,7 +7,7 @@
     import type { BoardPost, BoardDensity } from '$lib/community/types';
     let {
         posts,
-        density = 'comfortable',
+        density,
         loading = false,
         now = new Date(),
         emptyTitle = '아직 이야기가 없어요',
@@ -24,12 +24,13 @@
 
 <div
     data-slot="post-list"
+    data-density={density}
     aria-busy={loading}
-    class="border-border bg-background overflow-hidden rounded-xl border"
+    class="border-border bg-background @container overflow-hidden rounded-xl border"
 >
     <div
         aria-hidden="true"
-        class="border-border bg-muted/40 text-muted-foreground hidden grid-cols-[minmax(0,1fr)_100px_76px_54px] gap-4 border-b px-5 py-3 text-xs md:grid"
+        class="border-border bg-muted/40 text-muted-foreground @3xl:grid hidden grid-cols-[minmax(0,1fr)_100px_76px_54px] gap-4 border-b px-5 py-3 text-xs"
     >
         <span>제목</span><span>글쓴이</span><span class="text-right">작성일</span><span
             class="text-right">조회</span
@@ -52,16 +53,14 @@
                 <li class={post.isNotice ? 'bg-brand-subtle/40' : ''}>
                     <a
                         href={post.href}
-                        class="hover:bg-muted/50 grid min-h-11 gap-x-4 gap-y-1.5 px-4 transition-colors md:grid-cols-[minmax(0,1fr)_100px_76px_54px] md:items-center md:px-5"
-                        class:py-4={density === 'comfortable'}
-                        class:py-2.5={density === 'compact'}
+                        class="hover:bg-muted/50 py-(--post-row-padding) @3xl:grid-cols-[minmax(0,1fr)_100px_76px_54px] @3xl:items-center @3xl:px-5 grid min-h-11 gap-x-4 gap-y-1.5 px-4 transition-colors"
                     >
                         <div class="flex min-w-0 items-center gap-2">
                             {#if post.isNotice}<Badge variant="brand" class="shrink-0 px-1.5"
                                     >공지</Badge
                                 >
                             {:else if post.category}<span
-                                    class="text-muted-foreground hidden w-7 shrink-0 text-xs sm:inline"
+                                    class="text-muted-foreground @sm:inline hidden w-12 shrink-0 truncate text-xs"
                                     >{post.category}</span
                                 >{/if}
                             <span
@@ -84,14 +83,16 @@
                                 >{/if}
                         </div>
                         <div
-                            class="text-muted-foreground flex min-w-0 items-center gap-2 text-xs md:contents"
+                            class="text-muted-foreground @3xl:contents flex min-w-0 items-center gap-2 text-xs"
                         >
-                            <span class="max-w-32 truncate md:max-w-none">{post.author}</span>
-                            <time datetime={post.createdAt} class="shrink-0 md:text-right"
+                            <span class="@3xl:max-w-none max-w-32 truncate">{post.author}</span>
+                            <time datetime={post.createdAt} class="@3xl:text-right shrink-0"
                                 >{formatPostDate(post.createdAt, now)}</time
                             >
-                            <span class="tabular-nums md:text-right"
-                                ><span class="md:hidden">조회 </span>{formatCount(post.views)}</span
+                            <span class="@3xl:text-right tabular-nums"
+                                ><span class="@3xl:hidden mr-1">조회</span>{formatCount(
+                                    post.views
+                                )}</span
                             >
                         </div>
                     </a>

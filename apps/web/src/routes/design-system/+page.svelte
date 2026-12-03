@@ -13,6 +13,7 @@
     import { EmptyState } from '$lib/components/ui/empty-state';
     import { Skeleton } from '$lib/components/ui/skeleton';
     import { Pagination } from '$lib/components/ui/pagination';
+    import ThemePreview from '$lib/components/design-system/theme-preview.svelte';
     import BoardPreview from '$lib/components/design-system/board-preview.svelte';
     import CommentPreview from '$lib/components/design-system/comment-preview.svelte';
     import ExampleSection from '$lib/components/design-system/example-section.svelte';
@@ -28,8 +29,10 @@
     let samplePage = $state(6);
     let copyMessage = $state('');
     let titleInvalid = $derived(submitted && !title.trim());
+    const themeUsage =
+        '<section data-mode="dark" data-palette="olive" data-density="compact">\n    <Button variant="brand">전체 글 보기</Button>\n</section>';
     const typographyUsage =
-        '<h1 class="text-3xl font-bold">페이지 제목</h1>\n<h2 class="text-xl font-semibold">섹션 제목</h2>\n<p class="text-sm">본문</p>\n<p class="text-secondary-foreground text-xs">보조 정보</p>';
+        '<h1 class="text-quilt-page font-bold">페이지 제목</h1>\n<h2 class="text-quilt-section font-semibold">섹션 제목</h2>\n<p class="text-sm">본문</p>\n<p class="text-secondary-foreground text-xs">보조 정보</p>';
     const layoutUsage =
         '컨테이너: 최대 1440px\n탑 네비게이션: 64px / 모바일 48px\n사이드 네비게이션: 230px / 1024px 미만에서 드로워\n본문: 나머지 너비 사용\n카드: rounded-xl / 버튼과 탭: rounded-md\n\n<Header surface="chrome" persistent />\n<aside class="navigation-surface">...</aside>\n\n--chrome: 탑·사이드 네비게이션의 공통 바탕\n--chrome-tint: 공통 반투명 바탕\n--chrome-edge: 가장자리의 옅은 광택\n--chrome-blur: 배경 블러';
     const neutralShades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
@@ -48,6 +51,7 @@
     ];
     const buttonVariants: { variant: ButtonVariant; label: string }[] = [
         { variant: 'default', label: '기본' },
+        { variant: 'brand', label: '강조' },
         { variant: 'outline', label: '외곽선' },
         { variant: 'secondary', label: '보조' },
         { variant: 'ghost', label: '고스트' },
@@ -89,7 +93,7 @@
     <section id="overview" class="scroll-mt-24 space-y-4">
         <p class="text-secondary-foreground text-xs font-medium">Quilt / 디자인시스템</p>
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <h1 class="text-3xl font-bold tracking-tight">디자인시스템</h1>
+            <h1 class="text-quilt-page font-bold tracking-tight">디자인시스템</h1>
             <div
                 role="group"
                 aria-label="테마 선택"
@@ -188,6 +192,28 @@
                 </p>
             </CardContent>
         </Card>
+        <Specimen
+            id="themes"
+            title="테마 비교"
+            name="Theme"
+            description="같은 게시글을 놓고 두 화면의 색상과 간격을 각각 조절해 보세요."
+            usage={themeUsage}
+        >
+            <div class="grid items-start gap-5 xl:grid-cols-2">
+                <ThemePreview
+                    label="첫 번째 미리보기"
+                    mode="light"
+                    palette="dusty"
+                    density="default"
+                />
+                <ThemePreview
+                    label="두 번째 미리보기"
+                    mode="dark"
+                    palette="olive"
+                    density="compact"
+                />
+            </div>
+        </Specimen>
         <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <Specimen
                 id="typography"
@@ -198,16 +224,16 @@
             >
                 <div class="space-y-4">
                     <div class="flex items-baseline justify-between gap-3">
-                        <p class="text-3xl font-bold">페이지 제목</p>
-                        <span class="text-secondary-foreground text-xs">30 / 700</span>
+                        <p class="text-quilt-page font-bold">페이지 제목</p>
+                        <span class="text-secondary-foreground text-xs">32 / 700</span>
                     </div>
                     <div class="flex items-baseline justify-between gap-3">
-                        <p class="text-xl font-semibold">섹션 제목</p>
-                        <span class="text-secondary-foreground text-xs">20 / 600</span>
+                        <p class="text-quilt-section font-semibold">섹션 제목</p>
+                        <span class="text-secondary-foreground text-xs">22 / 600</span>
                     </div>
                     <div class="flex items-baseline justify-between gap-3">
-                        <p class="text-base font-semibold">컴포넌트 제목</p>
-                        <span class="text-secondary-foreground text-xs">16 / 600</span>
+                        <p class="text-quilt-card font-semibold">컴포넌트 제목</p>
+                        <span class="text-secondary-foreground text-xs">18 / 600</span>
                     </div>
                     <div class="flex items-baseline justify-between gap-3">
                         <p class="text-sm">읽기 편한 한국어 본문</p>
