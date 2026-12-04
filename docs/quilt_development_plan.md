@@ -28,11 +28,41 @@ M1~M4의 제품 변경 범위는 `apps/web`, 신규 공유 패키지와 스타�
 
 ## 2. 디자인 원칙과 레퍼런스
 
-| 레퍼런스                                                                                                | 참고할 요소                                                      | Quilt에서 확인할 화면                |
-| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------ |
-| [Nurtra](https://demo.codeandchill.store/nurtra/)                                                       | 플로팅 상단 메뉴, 원형 아이콘 액션, 강조 지표와 일반 지표의 대비 | Overview의 상단 탐색과 지표 카드     |
-| [Tostra](https://demo.codeandchill.store/tostra/)                                                       | 접이식 사이드바, 둥근 본문 영역, 차트와 보조 위젯의 비율         | Overview의 기본 레이아웃과 좁은 화면 |
-| [Accord](https://codeandchill.store/templates/accord) · [데모](https://demo.codeandchill.store/accord/) | 고객 목록에서 상세로 이어지는 흐름, 상태별 보드, 작업 기록       | Customer Workspace와 후속 칸반 예제  |
+레퍼런스는 동등한 비교 자료다. 화면을 설계할 때마다 필요한 자료를 자유롭게 조합하고, 채택한 결정은 해당 화면의 맥락과 함께 기록한다.
+
+-   [Accord](https://demo.codeandchill.store/accord/) · [소개](https://codeandchill.store/templates/accord)
+-   [Invelo](https://demo.codeandchill.store/invelo/)
+-   [Nurtra](https://demo.codeandchill.store/nurtra/)
+-   기존 QUILT · [홈](../apps/web/src/routes/+page.svelte) · [자유게시판](../apps/web/src/routes/free/+page.svelte) · [디자인 시스템](design_system.md)
+-   [Tostra](https://demo.codeandchill.store/tostra/)
+-   [토스 디자인 시스템](https://tossmini-docs.toss.im/tds-mobile/) · [소개](https://toss.tech/article/toss-design-system) · [색상 체계](https://toss.tech/article/tds-color-system-update) · [색상표](https://tossmini-docs.toss.im/tds-mobile/foundation/colors/)
+
+로컬 보관본이 있는 환경에서는 저장소 루트에서 `node data/design-references/code/serve.cjs`를 실행하고 [로컬 레퍼런스](http://127.0.0.1:5210/)를 연다. 외부 사이트의 공개 배포 파일은 `code/sites/`, 기존 QUILT의 Svelte 소스는 `code/quilt/src/`에 보관한다. 보관함 전체(`data/design-references/`)는 Git 추적 대상에서 제외된다.
+
+### Overview 화면 설계 순서
+
+1. 운영자가 “지난 기간보다 매출이 얼마나 달라졌고, 최근 어떤 주문이 있었나?”에 답하는 흐름을 그린다. 같은 기간과 예제 데이터로 상단 탐색, 접이식 사이드바, 요약 영역의 배치를 비교한다.
+2. 전체 화면 시안에서 핵심 수치 → 비교 기준과 추이 → 최근 활동이 읽히는지 확인한다. 기간 선택은 지표와 가깝게 두고 테마·밀도 설정은 문서의 비교 예제에서 제공한다.
+3. 한글 제목과 숫자를 실제 길이로 조판한다. 금액과 단위, 증감과 비교 기간을 묶고 자릿수를 정렬한다. 여백과 글자 굵기로 그룹을 구분하고 선택과 비교에는 색과 함께 선 모양이나 문구를 쓴다.
+4. 선택한 구도를 1440px, 1024px, 375px에서 검토한다. 모바일에서 탐색을 접어도 기간과 핵심 수치가 먼저 보이는지, 긴 이름과 큰 금액이 겹치지 않는지 확인한다. 구현 후 같은 데이터와 폭으로 캡처해 시안과 대조하고 반복되는 값을 토큰에 반영한다.
+
+### Overview의 시각 기준과 조작
+
+Dusty 100 배경 위에서 지표 네 개를 요약 카드 하나에 묶는다. 비교 차트와 최근 활동은 각각 별도 카드에 배치한다. 다크 모드에서는 Dusty 900 배경과 800 카드를 사용한다. 헤더에는 기존 [QUILT 워드마크](../apps/web/src/lib/assets/logo.svg) 옆에 [엠블럼](../apps/web/src/lib/assets/emblem.svg)을 배치한다. 네 조각 사이에 별 모양의 여백을 두고 오른쪽 아래 조각에는 Q의 꼬리를 살린다.
+
+Overview는 데스크톱에서 페이지 제목 32px, 지표 26px, 카드 제목 18px, 라벨 14px을 사용한다. 모바일에서는 페이지 제목을 24px, 지표를 20px로 줄인다. 화면을 검토할 때 실제 렌더링 크기와 Quilt 토큰을 대조한다.
+
+Overview의 현재 계열은 `#4785DB`, 작은 글씨와 활성 메뉴는 `#2764BC`를 사용한다. 다크 모드에서는 각각 `#76AFF7`, `#90C2FF`로 전환한다.
+
+| Quilt의 UI                                   | 조작과 확인 기준                                                                                         |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 상단 탐색, 모바일 드로워, 알림과 계정 팝오버 | 현재 위치를 표시하고 Esc로 메뉴를 닫으면 열었던 버튼으로 포커스를 돌린다.                                |
+| 비교 차트                                    | 날짜별 버튼에 포커스를 두거나 포인터를 올리면 현재와 이전 금액이 함께 나타난다. 터치로도 선택할 수 있다. |
+| 기간 메뉴                                    | 기간 변경 시 날짜, 지표, 비교 문구, 계열과 활동을 한 번에 갱신한다.                                      |
+| 최근 활동                                    | 주문이나 환불 행을 펼쳐 상품과 주문번호, 처리 상태를 읽는다.                                             |
+| 한글과 금액, 보조 정보                       | 좁은 화면에서도 금액을 한 줄로 표시하고 상세에서 상품명 전체를 읽을 수 있게 한다.                        |
+
+예제에서 데이터와 화면 문구를 준비한다. 공통 레이아웃은 탐색 항목과 액션을, 차트는 비교할 값과 표시 형식을, 활동 목록은 행의 식별자와 내용을 입력받는다. 드로워와 메뉴의 포커스 처리는 Bits UI에 맡기고 상세 행은 Quilt Accordion을 사용한다.
 
 ### 토큰과 표현
 
@@ -94,7 +124,7 @@ Svelte 호환 계층은 기존 Button의 `size="icon"`, `variant="destructive"`�
 
 ### 차트 데이터 계약
 
-M1은 월별 막대 차트 한 종류를 SVG로 구현한다. Sparkline, Mini Bar, Progress Ring도 필요할 때 같은 방식으로 추가한다. 복합 시계열이나 대량 데이터가 필요해지면 같은 입력을 받는 전문 라이브러리를 검토한다.
+M1의 Overview는 선택 기간과 직전 기간을 SVG 선 차트로 비교한다. 현재 값은 실선과 옅은 면으로, 이전 값은 점선으로 표시한다. 범례에는 두 기간의 합계를 표시한다. Sparkline, Mini Bar, Progress Ring도 필요할 때 같은 방식으로 추가한다. 복합 시계열이나 대량 데이터가 필요해지면 같은 입력을 받는 전문 라이브러리를 검토한다.
 
 ```ts
 interface ChartSeries {
