@@ -37,7 +37,7 @@ M1~M4의 제품 변경 범위는 `apps/web`, 신규 공유 패키지와 스타�
 -   [Tostra](https://demo.codeandchill.store/tostra/)
 -   [토스 디자인 시스템](https://tossmini-docs.toss.im/tds-mobile/) · [소개](https://toss.tech/article/toss-design-system) · [색상 체계](https://toss.tech/article/tds-color-system-update) · [색상표](https://tossmini-docs.toss.im/tds-mobile/foundation/colors/)
 
-로컬에 보관한 화면은 저장소 루트의 `data/design-references/index.html`에서 열 수 있다. 이 폴더는 Git 추적 대상에서 제외된다.
+로컬 보관본이 있는 환경에서는 저장소 루트에서 `node data/design-references/code/serve.cjs`를 실행하고 [로컬 레퍼런스](http://127.0.0.1:5210/)를 연다. 외부 사이트의 공개 배포 파일은 `code/sites/`, 기존 QUILT의 Svelte 소스는 `code/quilt/src/`에 보관한다. 보관함 전체(`data/design-references/`)는 Git 추적 대상에서 제외된다.
 
 ### Overview 화면 설계 순서
 
