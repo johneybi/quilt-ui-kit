@@ -38,18 +38,19 @@
 </script>
 
 <div
-    class="text-muted-foreground mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium md:text-base"
+    class="text-muted-foreground mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium md:text-[13px]"
 >
     <span class="flex items-center gap-2"
-        ><span class="bg-info h-1 w-7 rounded"></span>{currentLabel}
+        ><span class="bg-(--series) h-[3px] w-5 rounded"></span>{currentLabel}
         <strong class="text-foreground">{format(currentTotal)}</strong></span
     >
     <span class="flex items-center gap-2"
-        ><span class="w-7 border-t-4 border-dotted border-current opacity-60"></span>{previousLabel}
+        ><span class="w-5 border-t-[3px] border-dotted border-current opacity-80"
+        ></span>{previousLabel}
         <strong class="text-foreground">{format(previousTotal)}</strong></span
     >
 </div>
-<div class="mb-10 mr-5 mt-12 flex h-52 gap-5 text-xs tabular-nums sm:h-72 sm:gap-8 sm:text-base">
+<div class="mb-7 mr-4 mt-9 flex h-44 gap-3 text-[11px] tabular-nums sm:h-60 sm:gap-5 sm:text-xs">
     <div class="text-muted-foreground grid text-right">
         {#each ticks as i (i)}
             <span
@@ -67,8 +68,8 @@
         >
             <defs>
                 <linearGradient {id} x1="0" y1="0" x2="0" y2="1">
-                    <stop stop-color="var(--info)" stop-opacity="0.23" />
-                    <stop offset="1" stop-color="var(--info)" stop-opacity="0.01" />
+                    <stop stop-color="var(--series)" stop-opacity="0.14" />
+                    <stop offset="1" stop-color="var(--series)" stop-opacity="0.01" />
                 </linearGradient>
             </defs>
             {#each ticks as i (i)}
@@ -86,8 +87,8 @@
                 d={path('previous')}
                 fill="none"
                 stroke="var(--muted-foreground)"
-                opacity=".55"
-                stroke-width="3"
+                opacity=".78"
+                stroke-width="2.5"
                 stroke-linecap="round"
                 stroke-dasharray="1 7"
                 vector-effect="non-scaling-stroke"
@@ -95,8 +96,8 @@
             <path
                 d={path('current')}
                 fill="none"
-                stroke="var(--info)"
-                stroke-width="3.5"
+                stroke="var(--series)"
+                stroke-width="2.75"
                 vector-effect="non-scaling-stroke"
             />
         </svg>
@@ -120,13 +121,13 @@
             >
                 <span
                     class="{i % 2 && i !== points.length - 1
-                        ? 'max-[365px]:hidden'
+                        ? 'max-[390px]:hidden'
                         : ''} text-muted-foreground absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap"
                     >{point.label}</span
                 >
                 {#if active === i || i === points.length - 1}
                     <span
-                        class="bg-info border-background -translate-1/2 absolute left-1/2 size-4 rounded-full border-2"
+                        class="bg-(--series) border-card -translate-1/2 absolute left-1/2 size-3.5 rounded-full border-2"
                         style:top={y(point.current) + '%'}
                     ></span>
                 {/if}
@@ -139,11 +140,11 @@
                 ></div>
                 <div
                     aria-hidden="true"
-                    class="pointer-events-none absolute z-10 grid w-44 gap-1 rounded-xl bg-zinc-900 p-3 text-left text-sm text-white shadow-lg"
+                    class="text-neutral-0 pointer-events-none absolute z-10 grid w-44 gap-1 rounded-xl bg-neutral-900 p-3 text-left text-xs shadow-lg"
                     style:left={'clamp(0px, calc(' + x(i) + '% - 5.5rem), 100% - 11rem)'}
                     style:bottom={'calc(' + (point.current / ceiling) * 100 + '% + 14px)'}
                 >
-                    <span class="text-zinc-300">{point.label}</span>
+                    <span class="text-neutral-300">{point.label}</span>
                     <span class="flex justify-between"
                         >{currentLabel}<b>{format(point.current)}</b></span
                     >

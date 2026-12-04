@@ -20,10 +20,10 @@
         aria-label="알림"
         class="hover:bg-muted relative grid size-11 place-items-center rounded-full"
     >
-        <Bell class="size-6 md:size-7" strokeWidth={1.6} />
+        <Bell class="size-[21px]" strokeWidth={1.6} />
         {#if !read && notifications.length}
             <span
-                class="bg-info ring-background absolute right-1.5 top-1.5 size-2.5 rounded-full ring-2"
+                class="bg-(--series) ring-background absolute right-2 top-2 size-2 rounded-full ring-2"
                 ><span class="sr-only">새 알림</span></span
             >
         {/if}
@@ -37,7 +37,7 @@
 </Popover.Root>
 <Popover.Root>
     <Popover.Trigger aria-label="계정 메뉴" class="grid size-11 place-items-center rounded-full">
-        <Avatar src={portrait} name="김지연" class="size-9 md:size-11" />
+        <Avatar src={portrait} name="김지연" class="size-8 md:size-9" />
     </Popover.Trigger>
     <Popover.Content align="end" sideOffset={10} class={panel}>
         <strong class="text-base">김지연 · 스토어 운영자</strong>

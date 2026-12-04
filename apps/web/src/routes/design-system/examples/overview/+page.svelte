@@ -1,6 +1,10 @@
 <script lang="ts">
     import { page } from '$app/state';
     import { DropdownMenu } from 'bits-ui';
+    import { Card } from '$lib/components/ui/card';
+    import ChevronRight from '@lucide/svelte/icons/chevron-right';
+    import TrendingUp from '@lucide/svelte/icons/trending-up';
+    import TrendingDown from '@lucide/svelte/icons/trending-down';
     import ChevronDown from '@lucide/svelte/icons/chevron-down';
     import Check from '@lucide/svelte/icons/check';
     import AppShell from '$lib/components/dashboard/app-shell.svelte';
@@ -11,6 +15,7 @@
     import AccountActions from './account-actions.svelte';
     import { getReport, periods, views, won, type Period, type Transaction } from './sales';
 
+    const panel = 'min-w-0 gap-0 rounded-[20px] p-4 sm:p-(--card-padding) shadow-none';
     const links = Object.entries(views).map(([key, label]) => ({
         key,
         label,
@@ -44,27 +49,27 @@
 
 <AppShell {links} current={view.href}>
     {#snippet actions()}<AccountActions {notifications} />{/snippet}
-    <div class="flex items-start justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
         <div>
-            <h1 class="text-3xl font-extrabold tracking-tight md:text-[44px] md:leading-tight">
+            <h1 class="md:text-quilt-page text-2xl font-bold tracking-tight md:leading-tight">
                 {title}
             </h1>
-            <p class="text-muted-foreground mt-2 text-sm font-medium md:text-lg">
+            <p class="text-muted-foreground mt-1 text-xs sm:text-sm">
                 {report?.range ?? '2026년 10월'}
             </p>
         </div>
         <DropdownMenu.Root>
             <DropdownMenu.Trigger
                 aria-label={'기간 선택, ' + periods[period]}
-                class="border-border hover:bg-muted flex min-h-11 shrink-0 items-center gap-2 rounded-xl border px-3 font-semibold transition-colors md:min-h-14 md:gap-6 md:px-5 md:text-xl"
+                class="bg-card hover:bg-accent flex min-h-10 shrink-0 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors md:gap-5 md:px-4"
             >
                 {periods[period]}
-                <ChevronDown size={20} />
+                <ChevronDown size={16} />
             </DropdownMenu.Trigger>
             <DropdownMenu.Content
                 align="end"
                 sideOffset={8}
-                class="bg-popover text-popover-foreground border-border z-30 w-44 rounded-xl border p-1.5 shadow-lg"
+                class="bg-popover text-popover-foreground border-border z-30 w-40 rounded-xl border p-1.5 text-sm shadow-lg"
             >
                 {#each options as option (option)}
                     <DropdownMenu.Item
@@ -83,53 +88,55 @@
     {#if report}
         {#key period}
             {#if view.key === 'overview'}
-                <dl
-                    aria-label="주요 지표"
-                    aria-live="polite"
-                    class="mt-8 grid gap-y-5 sm:grid-cols-2 md:mt-14 xl:grid-cols-[1.3fr_1fr_1fr_1fr]"
-                >
-                    {#each report.metrics as metric, i (metric.label)}
-                        {@const down = metric.change.startsWith('−')}
-                        <div
-                            class="border-border/70 xl:not-first:border-l xl:not-first:pl-10 grid grid-cols-[1fr_auto] items-center sm:block sm:even:border-l sm:even:pl-9"
-                        >
-                            <dt class="text-muted-foreground col-span-2 font-semibold lg:text-xl">
-                                {metric.label}
-                            </dt>
-                            <dd
-                                class="mt-1 whitespace-nowrap text-[28px] font-bold tabular-nums leading-tight tracking-[-0.035em] max-[365px]:text-2xl md:mt-3 md:flex md:h-14 md:items-end xl:h-[70px] {i ===
-                                0
-                                    ? 'md:text-[44px] xl:text-[clamp(44px,3.9vw,56px)]'
-                                    : 'md:text-[40px] xl:text-[46px]'}"
+                <Card class={panel + ' mt-6'}>
+                    <dl
+                        aria-label="주요 지표"
+                        aria-live="polite"
+                        class="grid gap-y-5 min-[360px]:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]"
+                    >
+                        {#each report.metrics as metric (metric.label)}
+                            {@const down = metric.change.startsWith('−')}
+                            <div
+                                class="border-border/80 lg:not-first:border-l lg:not-first:pl-8 grid grid-cols-[1fr_auto] items-center min-[360px]:block min-[360px]:even:border-l min-[360px]:even:pl-5 sm:even:pl-6"
                             >
-                                {metric.value}
-                            </dd>
-                            <dd
-                                class="text-muted-foreground mt-1 flex flex-wrap items-center justify-end gap-2 text-xs font-medium sm:mt-3 sm:justify-start md:text-base"
-                            >
-                                <span
-                                    class="rounded-full px-2.5 py-1 font-bold {down
-                                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                                        : 'bg-info/10 text-info'}"
+                                <dt class="text-muted-foreground col-span-2 text-sm font-medium">
+                                    {metric.label}
+                                </dt>
+                                <dd
+                                    class="mt-1 text-xl font-bold tabular-nums leading-tight sm:text-[26px]"
                                 >
-                                    <span aria-hidden="true">{down ? '▼' : '▲'}</span>
-                                    {metric.change}
-                                </span>
-                                <span class="max-[365px]:sr-only">{report.comparison} 대비</span>
-                            </dd>
-                        </div>
-                    {/each}
-                </dl>
+                                    {metric.value}
+                                </dd>
+                                <dd
+                                    class="text-muted-foreground mt-1.5 flex items-center gap-2 text-xs font-medium"
+                                >
+                                    <span
+                                        class="inline-flex items-center gap-1 font-semibold {down
+                                            ? 'text-success'
+                                            : 'text-info'}"
+                                    >
+                                        {#if down}<TrendingDown size={15} />{:else}<TrendingUp
+                                                size={15}
+                                            />{/if}
+                                        {metric.change}
+                                    </span>
+                                    <span class="max-[460px]:sr-only">{report.comparison} 대비</span
+                                    >
+                                </dd>
+                            </div>
+                        {/each}
+                    </dl>
+                </Card>
             {/if}
 
             <div
-                class="mt-12 grid gap-12 md:mt-16 {view.key === 'overview'
-                    ? 'xl:grid-cols-[1.75fr_1fr] xl:gap-9'
+                class="mt-4 grid gap-4 md:mt-5 md:gap-5 {view.key === 'overview'
+                    ? 'lg:grid-cols-[minmax(0,1.6fr)_minmax(370px,1fr)]'
                     : ''}"
             >
                 {#if view.key === 'overview' || view.key === 'settlement'}
-                    <section class="min-w-0" aria-label="기간별 매출">
-                        <h2 class="text-2xl md:text-3xl">매출 추이</h2>
+                    <Card class={panel} role="region" aria-label="기간별 매출">
+                        <h2 class="text-quilt-card">매출 추이</h2>
                         <ComparisonChart
                             points={report.points}
                             currentTotal={report.total}
@@ -138,11 +145,11 @@
                             previousLabel={report.comparison}
                             format={won}
                         />
-                    </section>
+                    </Card>
                 {/if}
                 {#if view.key === 'settlement'}
-                    <section>
-                        <h2 class="mb-4 text-2xl">
+                    <Card class={panel}>
+                        <h2 class="text-quilt-card mb-3">
                             {period === 'today' ? '시간대별' : '일자별'} 매출 · {won(report.total)}
                         </h2>
                         {#each report.points as point (point.label)}
@@ -152,10 +159,10 @@
                                 {point.label}<strong>{won(point.current)}</strong>
                             </p>
                         {/each}
-                    </section>
+                    </Card>
                 {:else if view.key === 'customers'}
-                    <section>
-                        <h2 class="mb-4 text-2xl">최근 거래 고객</h2>
+                    <Card class={panel}>
+                        <h2 class="text-quilt-card mb-3">최근 거래 고객</h2>
                         {#each report.activity as row (row.id)}
                             <p
                                 class="border-border flex flex-wrap justify-between gap-2 border-b py-4"
@@ -165,20 +172,25 @@
                                 >
                             </p>
                         {/each}
-                    </section>
+                    </Card>
                 {:else}
-                    <section
-                        class="min-w-0 {view.key === 'overview'
-                            ? 'border-border/70 xl:border-l xl:pl-9'
-                            : ''}"
-                    >
-                        <h2 class="mb-4 text-2xl md:text-3xl">
-                            {view.key === 'overview' ? '최근 활동' : '최근 주문과 환불'}
-                        </h2>
+                    <Card class={panel}>
+                        <div class="mb-2 flex items-center justify-between">
+                            <h2 class="text-quilt-card">
+                                {view.key === 'overview' ? '최근 활동' : '최근 주문과 환불'}
+                            </h2>
+                            {#if view.key === 'overview'}
+                                <a
+                                    href="?view=orders"
+                                    class="text-muted-foreground hover:text-foreground flex items-center gap-1 py-1 text-[13px] font-medium"
+                                    >전체 보기 <ChevronRight size={14} /></a
+                                >
+                            {/if}
+                        </div>
                         <ActivityList
                             items={view.key === 'overview' ? activity.slice(0, 5) : activity}
                         />
-                    </section>
+                    </Card>
                 {/if}
             </div>
         {/key}

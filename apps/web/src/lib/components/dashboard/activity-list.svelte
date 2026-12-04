@@ -20,24 +20,24 @@
     {#each items as item (item.id)}
         <Accordion.Item value={item.id} class="border-border/70">
             <Accordion.Trigger
-                class="hover:bg-muted/50 py-(--stack-gap) min-w-0 items-center gap-2 text-base hover:no-underline md:gap-3 [&>svg]:hidden"
+                class="hover:bg-muted/50 min-w-0 items-center gap-2 py-[calc(var(--stack-gap)*0.8)] text-sm hover:no-underline md:gap-3 [&>svg]:hidden"
             >
                 <span
-                    class="grid size-10 shrink-0 place-items-center rounded-full lg:size-12 {item.reversal
-                        ? 'bg-rose-500/10 text-rose-500'
-                        : 'bg-info/10 text-info'}"
+                    class="grid size-8 shrink-0 place-items-center rounded-full md:size-9 {item.reversal
+                        ? 'bg-muted text-muted-foreground'
+                        : 'bg-info/5 text-info'}"
                 >
-                    {#if item.reversal}<RotateCcw size={21} />{:else}<ShoppingBag size={21} />{/if}
+                    {#if item.reversal}<RotateCcw size={17} />{:else}<ShoppingBag size={17} />{/if}
                 </span>
                 <span class="min-w-0 flex-1">
-                    <span class="block font-bold lg:text-lg">{item.title}</span>
-                    <span class="text-muted-foreground mt-1 block truncate text-sm"
+                    <span class="block font-semibold">{item.title}</span>
+                    <span class="text-muted-foreground mt-0.5 block truncate text-xs"
                         >{item.subtitle}</span
                     >
                 </span>
-                <span class="font-bold tabular-nums lg:text-lg">{item.value}</span>
+                <span class="font-semibold tabular-nums">{item.value}</span>
             </Accordion.Trigger>
-            <Accordion.Content class="text-muted-foreground pl-12 md:pl-16"
+            <Accordion.Content class="text-muted-foreground pl-10 md:pl-12"
                 >{item.detail}</Accordion.Content
             >
         </Accordion.Item>
