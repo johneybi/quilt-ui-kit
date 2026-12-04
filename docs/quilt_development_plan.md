@@ -28,12 +28,16 @@ M1~M4의 제품 변경 범위는 `apps/web`, 신규 공유 패키지와 스타�
 
 ## 2. 디자인 원칙과 레퍼런스
 
-| 레퍼런스                                                                                                                            | 참고할 요소                                                                | Quilt에서 확인할 화면                        |
-| ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------- |
-| [Nurtra](https://demo.codeandchill.store/nurtra/)                                                                                   | 플로팅 상단 메뉴, 원형 아이콘 액션, 강조 지표와 일반 지표의 대비           | Overview의 상단 탐색과 지표 카드             |
-| [Tostra](https://demo.codeandchill.store/tostra/)                                                                                   | 접이식 사이드바, 둥근 본문 영역, 차트와 보조 위젯의 비율                   | Overview의 사이드바와 좁은 화면              |
-| [Accord](https://codeandchill.store/templates/accord) · [데모](https://demo.codeandchill.store/accord/)                             | 고객 목록에서 상세로 이어지는 흐름, 상태별 보드, 작업 기록                 | Customer Workspace와 후속 칸반 예제          |
-| [토스 디자인 시스템](https://toss.tech/article/toss-design-system) · [색상 체계](https://toss.tech/article/tds-color-system-update) | 한글 제목과 금액의 크기·굵기 차이, 기간 비교선, 선택 상태와 긴 메뉴명 처리 | Overview의 지표, 추이, 기간 선택과 활동 목록 |
+| 레퍼런스                                                                                                                            | 참고할 요소                                                                     | Quilt에서 확인할 화면                        |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------- |
+| [기존 QUILT 홈](../apps/web/src/routes/+page.svelte) · [자유게시판](../apps/web/src/routes/free/+page.svelte)                       | 워드마크, Dusty 표면과 구분선, 게시판·갤러리 배치, 한글 목록과 댓글의 정보 밀도 | 공통 탐색, 카드, 목록, 게시글 상세와 댓글    |
+| [Nurtra](https://demo.codeandchill.store/nurtra/)                                                                                   | 플로팅 상단 메뉴, 원형 아이콘 액션, 강조 지표와 일반 지표의 대비                | Overview의 상단 탐색과 지표 카드             |
+| [Tostra](https://demo.codeandchill.store/tostra/)                                                                                   | 접이식 사이드바, 둥근 본문 영역, 차트와 보조 위젯의 비율                        | Overview의 사이드바와 좁은 화면              |
+| [Accord](https://codeandchill.store/templates/accord) · [데모](https://demo.codeandchill.store/accord/)                             | 고객 목록에서 상세로 이어지는 흐름, 상태별 보드, 작업 기록                      | Customer Workspace와 후속 칸반 예제          |
+| [Invelo](https://demo.codeandchill.store/invelo/)                                                                                   | 수금액과 청구액 비교 차트, 6개월·12개월 전환, 미수금 상태와 후속 작업 목록      | Overview의 차트 카드와 정산 화면             |
+| [토스 디자인 시스템](https://toss.tech/article/toss-design-system) · [색상 체계](https://toss.tech/article/tds-color-system-update) | 한글 제목과 금액의 크기·굵기 차이, 기간 비교선, 선택 상태와 긴 메뉴명 처리      | Overview의 지표, 추이, 기간 선택과 활동 목록 |
+
+새 UI를 설계할 때는 기존 QUILT의 [디자인 시스템](design_system.md)과 실제 커뮤니티 화면을 먼저 대조한다. 홈(`/`)에서는 화면 폭에 따른 위젯 배치를, 자유게시판(`/free`)에서는 목록에서 본문과 댓글로 이동할 때의 글자 크기와 간격을 확인한다.
 
 ### Overview 화면 설계 순서
 
