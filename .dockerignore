@@ -29,6 +29,8 @@ node_modules/
 # Documentation
 *.md
 !README.md
+!docs/quilt_ui_inventory.md
+!docs/quilt_motion_patterns.md
 
 # CI/CD
 .github/
