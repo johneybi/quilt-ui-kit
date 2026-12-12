@@ -12,7 +12,9 @@
     import Layers from '@lucide/svelte/icons/layers';
 
     const { children } = $props(); // Svelte 5
-    let isDesignSystem = $derived(page.url.pathname.startsWith('/design-system'));
+    const segments = $derived(page.url.pathname.split('/'));
+    const isDesignSystem = $derived(segments[1] === 'design-system');
+    const isExample = $derived(isDesignSystem && segments[2] === 'examples');
     onMount(initTheme);
 </script>
 
@@ -22,7 +24,9 @@
     <link rel="icon" href={favicon} />
 </svelte:head>
 
-{#if isDesignSystem}
+{#if isExample}
+    {@render children()}
+{:else if isDesignSystem}
     <div
         data-slot="design-system-shell"
         class="bg-chrome relative flex min-h-screen flex-col items-center"

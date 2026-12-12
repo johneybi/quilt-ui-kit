@@ -119,6 +119,16 @@
         </p>
     </section>
 
+    <section id="examples" class="flex scroll-mt-24 flex-wrap items-center justify-between gap-4">
+        <h2 class="text-quilt-section">대시보드 예제</h2>
+        <div class="flex flex-wrap gap-2">
+            <Button variant="outline" href="/design-system/examples/design-lab"
+                >Design Lab 열기</Button
+            >
+            <Button href="/design-system/examples/overview">Overview 열기</Button>
+        </div>
+    </section>
+
     <ExampleSection
         id="foundations"
         number="01"
