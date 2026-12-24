@@ -1,8 +1,28 @@
 # Quilt UI Kit
 
-Quilt는 Svelte 5로 구현한 디자인 시스템입니다. 현재 커뮤니티 예제와 컴포넌트 문서를 제공하며, [Quilt 개발 기준서 v1.1](docs/quilt_development_plan.md)에 따라 범용 애플리케이션 UI와 AI 연동을 개발합니다. 첫 구현 대상은 독립 Overview 대시보드입니다.
+**Design tokens, component states, and motion in a working UI system**
 
-작업을 시작할 때 [프로젝트 운영 기준](CONTRIBUTING.md)에서 브랜치·커밋·PR 규칙과 산출물 배포 방식을 확인합니다.
+Quilt는 Svelte 5 기반 디자인 시스템입니다. 색상·테마·밀도에 따라 컴포넌트와 실제 화면이 어떻게 달라지는지 살펴보고, 모션 변수를 조절해 서로 다른 인터랙션을 비교할 수 있습니다.
+
+[디자인 시스템](https://johneybi.github.io/quilt-ui-kit/design-system/) · [Motion Foundations](https://johneybi.github.io/quilt-ui-kit/design-system/examples/design-lab/?view=motion&lab=tokens) · [Overview Lab](https://johneybi.github.io/quilt-ui-kit/design-system/examples/overview-lab/?variant=quilt&view=overview)
+
+![Quilt Motion Foundations의 A/B 비교 화면. 동일 장면의 지속 시간을 1500ms와 360ms로 각각 설정하고 시간 곡선을 비교](docs/images/motion-ab.png)
+
+*실제 공개 Design Lab — 같은 장면에서 duration과 easing 등을 독립적으로 설정하고 애니메이션과 시간 곡선을 함께 확인합니다.*
+
+## 디자인 엔지니어링 포인트
+
+- **Token & theme** — 공통 의미 토큰과 팔레트, 테마, 밀도를 구성해 화면별 스타일과 상태 표현을 연결했습니다.
+- **Component patterns** — 기본 UI에서 게시판·댓글·대시보드 등의 조합 패턴까지 실제 예제로 구성했습니다.
+- **Motion experiments** — Foundations와 Primitives를 나누고 시간·가속도·공간 변수를 바꿀 수 있는 비교 환경을 만들었습니다.
+
+[디자인시스템 구현 문서](docs/design_system.md) · [테마 상태 코드](apps/web/src/lib/stores/theme.svelte.ts) · [Motion Lab 구현](apps/web/src/routes/design-system/examples/design-lab/token-lab.svelte)
+
+## 시스템을 화면에 적용하기
+
+![Quilt Overview Lab. 합성 매출 지표, 추이 차트, 주문과 상품 현황을 구성한 대시보드](docs/images/overview-lab.png)
+
+*실제 공개 Overview Lab — 합성 데이터를 기간별로 바꾸고 데이터가 비어 있는 10월 상태까지 확인할 수 있습니다. 하단 비교 도구에서 시안·모드·밀도를 바꿀 수 있습니다.*
 
 ## 포트폴리오 데모
 
@@ -14,6 +34,8 @@ Quilt는 Svelte 5로 구현한 디자인 시스템입니다. 현재 커뮤니티
 `pnpm --dir apps/web build:pages`로 합성 데이터를 사용하는 정적 데모를 생성합니다. 기존 `pnpm --dir apps/web build` 명령은 Node 서버를 빌드합니다. 로컬 참조 자료의 미리보기는 로컬 실행에서 사용할 수 있습니다.
 
 ## 로컬 개발
+
+프로젝트의 개발·검증 범위는 [개발 기준서](docs/quilt_development_plan.md)와 [운영 기준](CONTRIBUTING.md)을 참고합니다.
 
 Node.js는 `.nvmrc`의 24.11.1, pnpm은 루트 `package.json`의 10.34.9를 기준으로 합니다. 저장소 루트에서 Corepack을 활성화한 뒤 `pnpm --version`이 `10.34.9`인지 확인합니다.
 
