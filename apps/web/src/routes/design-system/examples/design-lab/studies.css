@@ -1,0 +1,250 @@
+[data-slot='design-lab'] .study {
+    --gap: 14px;
+    --edge: 14px;
+    --accent: var(--ink-blue);
+    width: min(100%, 344px);
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    &[data-v='1'] {
+        --edge: 18px;
+    }
+    &[data-v='2'] {
+        --gap: 9px;
+        --edge: 9px;
+        font-size: 13px;
+    }
+    &.embedded {
+        width: 100%;
+    }
+    & :where(button, a, select, input, textarea) {
+        font: inherit;
+    }
+    & :where(button, a, select) {
+        cursor: pointer;
+    }
+    & :where(button, a) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 34px;
+        padding: 6px 11px;
+        border-radius: 9px;
+        font-weight: 600;
+        color: var(--accent);
+        transition:
+            background-color 0.15s,
+            color 0.15s;
+    }
+    & :where(button, a):hover {
+        background: var(--wash);
+    }
+    & :where(button:disabled) {
+        opacity: 0.45;
+        cursor: default;
+    }
+    & :where(button[aria-pressed='true'], .tint) {
+        background: var(--wash);
+        color: var(--accent);
+    }
+    & .primary {
+        background: var(--ink-blue);
+        color: var(--background);
+    }
+    & .primary:hover {
+        filter: brightness(0.93);
+    }
+    & .danger {
+        color: var(--destructive);
+    }
+    & .outline-btn {
+        box-shadow: inset 0 0 0 1px var(--line);
+        background: var(--surface-solid);
+        color: var(--foreground);
+    }
+    & .muted,
+    & small,
+    & p {
+        font-weight: 450;
+        color: var(--muted-foreground);
+        font-size: 13px;
+    }
+    & strong {
+        font-weight: 650;
+    }
+    & h4 {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+    }
+    & output {
+        font-weight: 650;
+        color: var(--ink-blue);
+        font-variant-numeric: tabular-nums;
+    }
+    & hr {
+        border-color: var(--line);
+    }
+    & .row,
+    & .cluster,
+    & .center,
+    & .spread {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        min-width: 0;
+    }
+    & .row,
+    & .spread {
+        justify-content: space-between;
+    }
+    & .cluster,
+    & .spread,
+    & .center {
+        flex-wrap: wrap;
+    }
+    & .center {
+        justify-content: center;
+    }
+    & .stack,
+    & .sheet {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--gap);
+    }
+    & .sheet {
+        background: var(--surface-solid);
+        padding: 16px;
+        border-radius: var(--edge);
+        box-shadow: inset 0 0 0 1px var(--line);
+    }
+    &[data-v='1'] .sheet {
+        background: var(--wash);
+        box-shadow: none;
+    }
+    &[data-v='2'] .sheet {
+        padding: 10px;
+    }
+    & .row {
+        padding-block: calc(var(--gap) * 0.7);
+    }
+    & .row + .row {
+        border-top: 1px solid var(--line);
+    }
+    & .row > *,
+    & .cluster > * {
+        min-width: 0;
+    }
+    & :where(input:not([type='radio'], [type='checkbox']), textarea, select) {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 12px;
+        background: var(--surface-solid);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        accent-color: var(--blue);
+        font-size: 14px;
+    }
+    & :where(select) {
+        width: auto;
+        max-width: 100%;
+    }
+    &[data-v='1'] :where(input:not([type='radio'], [type='checkbox']), textarea, select) {
+        background: var(--wash);
+        border-color: transparent;
+    }
+    &[data-v='2'] :where(input:not([type='radio'], [type='checkbox']), textarea, select) {
+        background: transparent;
+        border-width: 0 0 1px;
+        border-radius: 0;
+        padding: 7px 3px;
+    }
+    & option {
+        background: var(--surface-solid);
+        color: var(--foreground);
+    }
+    & :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+    }
+    & [aria-invalid='true'] {
+        border-color: var(--destructive);
+    }
+    & .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        align-items: center;
+    }
+    & .choices button {
+        color: var(--muted-foreground);
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    & .choices button[aria-pressed='true'] {
+        color: var(--ink-blue);
+        background: var(--wash);
+    }
+    &[data-v='1'] .choices button {
+        border-radius: 22px;
+        box-shadow: inset 0 0 0 1px var(--line);
+    }
+    &[data-v='2'] .choices button {
+        border-radius: 0;
+        border-bottom: 2px solid transparent;
+    }
+    &[data-v='2'] .choices button[aria-pressed='true'] {
+        background: transparent;
+        border-color: var(--blue);
+    }
+    & .meter {
+        display: flex;
+        overflow: hidden;
+        height: 9px;
+        background: var(--line);
+        border-radius: 9px;
+    }
+    & .meter > span {
+        background: var(--blue);
+        border-radius: inherit;
+    }
+    &[data-v='1'] .meter {
+        height: 14px;
+    }
+    &[data-v='2'] .meter {
+        height: 5px;
+    }
+    & .money {
+        font-size: 22px;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+    }
+    & .tag {
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 3px 7px;
+        color: var(--ink-blue);
+        background: var(--wash);
+    }
+    & .scroll {
+        display: flex;
+        gap: 6px;
+        overflow: auto;
+        flex-wrap: nowrap;
+        padding: 4px;
+        scrollbar-width: thin;
+    }
+    & .scroll > * {
+        flex-shrink: 0;
+    }
+    & svg {
+        flex-shrink: 0;
+    }
+}

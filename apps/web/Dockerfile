@@ -8,6 +8,7 @@ COPY apps/web/package.json ./apps/web/
 
 FROM base AS workspace
 COPY apps/web ./apps/web
+COPY docs/quilt_ui_inventory.md docs/quilt_motion_patterns.md ./docs/
 RUN pnpm --filter web install --frozen-lockfile
 
 FROM workspace AS development

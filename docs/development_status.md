@@ -30,6 +30,12 @@
 -   [공통 토큰](../apps/web/src/app.css)을 버튼, 입력 필드, 카드와 게시글 목록에 적용했습니다. [브라우저 테스트](../apps/web/e2e/themes.test.ts)는 문서와 각 패널의 독립성, 메뉴와 키보드 동작을 확인합니다.
 -   Chromium에서 Wanted Sans 700을 로드한 뒤 32px 지표에 `tabular-nums`를 적용했습니다. `1111`과 `8888`의 표시 너비는 각각 85px였습니다.
 
+## M1 Overview
+
+[대시보드 예제](../apps/web/src/routes/design-system/examples/overview/+page.svelte)는 문서 목차의 대시보드 예제 → Overview 열기 또는 `/design-system/examples/overview`에서 접근합니다. [고정 데이터](../apps/web/src/routes/design-system/examples/overview/sales.ts)는 2026년 12월 4일 기준입니다. 10월을 선택하면 빈 상태에서 최근 7일로 돌아갈 수 있습니다.
+
+[브라우저 테스트](../apps/web/e2e/overview.test.ts)는 문서와의 왕복 이동, 기간과 상세 행의 키보드 조작, 반응형 배치와 모바일 메뉴의 포커스 복귀를 다룹니다. M1의 로딩·오류·재시도 예제와 시각 회귀 기준은 후속 작업입니다.
+
 ## 검증 결과
 
 -   Svelte / TypeScript: 두 앱 모두 `svelte-check` 오류 0개, 경고 0개. SvelteKit 설정 로딩 시 기존 `$lib` 별칭과 경로에 관한 경고가 표시됩니다.

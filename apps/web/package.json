@@ -49,6 +49,7 @@
         "vitest-browser-svelte": "^3.1.0"
     },
     "dependencies": {
-        "bits-ui": "^2.22.0"
+        "bits-ui": "^2.22.0",
+        "gsap": "3.15.0"
     }
 }

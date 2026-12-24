@@ -1,0 +1,192 @@
+.pattern-stage {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--foreground);
+    background: var(--chrome-soft);
+    min-height: 340px;
+    display: grid;
+    align-content: center;
+    padding: clamp(12px, 4cqi, 32px);
+    overflow: hidden;
+    container: sample / inline-size;
+    position: relative;
+    isolation: isolate;
+    --timing: var(--duration) var(--ease) var(--delay);
+    --paper: var(--surface-solid);
+    --alert: light-dark(#bb3b46, #ff909c);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.pattern-stage :where(*:not(svg *)) {
+    min-width: 0;
+}
+.pattern-stage :where(button, input, textarea, select) {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 8px 12px;
+    color: inherit;
+    border-radius: 10px;
+    font: inherit;
+    max-width: 100%;
+    accent-color: var(--blue);
+}
+.pattern-stage :where(input:not([type='checkbox']), textarea) {
+    width: 100%;
+}
+.pattern-stage :where(button, select) {
+    cursor: pointer;
+    font-weight: 550;
+}
+.pattern-stage :where(button:hover:not(:disabled), button[aria-pressed='true'], .chosen) {
+    background: var(--wash);
+    color: var(--ink-blue);
+}
+.pattern-stage :where(button:disabled) {
+    opacity: 0.55;
+    cursor: default;
+}
+.pattern-stage :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+.pattern-stage :where(.primary) {
+    background: var(--blue);
+    color: white;
+    border-color: transparent;
+}
+.pattern-stage .primary:hover {
+    background: color-mix(in srgb, var(--blue) 90%, black);
+    color: white;
+}
+.pattern-stage :where(small, .muted) {
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+.pattern-stage :where(.error) {
+    color: var(--alert);
+}
+.pattern-stage :where(.row, .between) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.pattern-stage :where(.between) {
+    justify-content: space-between;
+}
+.pattern-stage :where(.stack) {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+}
+.pattern-stage :where(.paper) {
+    background: var(--paper);
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--panel-shadow);
+}
+.pattern-stage :where(.line) {
+    border-bottom: 1px solid var(--line);
+    padding: 9px 2px;
+}
+.pattern-stage :where(.big) {
+    font-size: 22px;
+    font-weight: 680;
+    letter-spacing: -0.035em;
+}
+.pattern-stage :where(.accent) {
+    color: var(--ink-blue);
+}
+.pattern-stage :where(.pill) {
+    background: var(--wash);
+    color: var(--ink-blue);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+.pattern-stage :where(.scroll) {
+    overflow: auto;
+    max-height: 174px;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+}
+.pattern-stage :where(.track) {
+    height: 7px;
+    background: var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.pattern-stage :where(.fill) {
+    display: block;
+    background: var(--blue);
+    height: 100%;
+    border-radius: inherit;
+    transition: width var(--timing);
+}
+.pattern-stage :where(.toast) {
+    padding: 12px 16px;
+    background: var(--foreground);
+    color: var(--background);
+    border-radius: 12px;
+}
+.pattern-stage :where(.skeleton) {
+    background: var(--line);
+    border-radius: 6px;
+    height: 16px;
+}
+.pattern-stage :where(.change) {
+    transition:
+        transform var(--timing),
+        opacity var(--timing),
+        background-color var(--timing),
+        color var(--timing),
+        border-color var(--timing),
+        width var(--timing),
+        height var(--timing),
+        grid-template-rows var(--timing),
+        grid-template-columns var(--timing),
+        font-size var(--timing);
+}
+.pattern-stage .enter,
+.pattern-stage .slide,
+.pattern-stage .pulse {
+    animation: pattern-enter var(--duration) var(--ease)
+        calc(var(--delay) + var(--order, 0) * var(--gap-time)) backwards;
+}
+.pattern-stage .slide {
+    animation-name: pattern-slide;
+}
+.pattern-stage .pulse {
+    animation-name: pattern-pulse;
+}
+@keyframes pattern-enter {
+    from {
+        opacity: var(--start-opacity);
+        transform: translateY(var(--distance)) scale(var(--start-scale));
+    }
+}
+@keyframes pattern-slide {
+    from {
+        opacity: var(--start-opacity);
+        transform: translateX(calc(var(--direction, 1) * var(--distance)));
+    }
+}
+@keyframes pattern-pulse {
+    0% {
+        transform: scale(var(--start-scale));
+    }
+    45% {
+        transform: scale(1.07);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pattern-stage,
+    .pattern-stage * {
+        --duration: 0ms !important;
+        --delay: 0ms !important;
+        --gap-time: 0ms !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}

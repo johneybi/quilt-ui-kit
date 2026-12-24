@@ -16,7 +16,9 @@
     --radius: 0.625rem;
     /* 기본 뉴트럴은 Dusty입니다. 색상 변경 시 이 스케일만 교체합니다. */
     --neutral-0: #fff;
+    --neutral-25: var(--color-dusty-25);
     --neutral-50: var(--color-dusty-50);
+    --neutral-75: var(--color-dusty-75);
     --neutral-100: var(--color-dusty-100);
     --neutral-200: var(--color-dusty-200);
     --neutral-300: var(--color-dusty-300);
@@ -27,6 +29,14 @@
     --neutral-800: var(--color-dusty-800);
     --neutral-900: var(--color-dusty-900);
     --neutral-950: var(--color-dusty-950);
+
+    /* 탐색 영역, 연속된 본문, 패널을 묶는 바탕 */
+    --chrome-soft: light-dark(var(--neutral-75), var(--neutral-900));
+    --canvas-plain: light-dark(
+        var(--neutral-0),
+        color-mix(in oklab, var(--neutral-950) 60%, var(--neutral-900))
+    );
+    --canvas-grouped: light-dark(var(--neutral-25), var(--neutral-950));
 }
 
 :root,
@@ -116,6 +126,22 @@
 
 :root,
 [data-mode] {
+    --surface-solid: var(--background);
+    --surface-panel: light-dark(
+        #ffffff99,
+        color-mix(in oklab, var(--neutral-900) 85%, transparent)
+    );
+    --surface-overlay: var(--popover);
+    --panel-border-inner: light-dark(rgb(255 255 255 / 96%), rgb(255 255 255 / 7%));
+    --panel-border-outer: light-dark(rgb(7 25 76 / 4%), rgb(0 0 0 / 22%));
+    --panel-shadow: inset 0 0 0 1px var(--panel-border-inner), var(--panel-shadow-outer);
+    --panel-shadow-outer: 0 0 0 1px var(--panel-border-outer),
+        0 1px 2px light-dark(rgb(7 25 76 / 3%), rgb(0 0 0 / 12%)),
+        0 4px 12px -4px light-dark(rgb(7 25 76 / 5%), rgb(0 0 0 / 18%));
+    --overlay-shadow: 0 0 0 1px var(--panel-border-outer),
+        0 4px 10px -2px light-dark(rgb(7 25 76 / 6%), rgb(0 0 0 / 20%)),
+        0 12px 32px -8px light-dark(rgb(7 25 76 / 14%), rgb(0 0 0 / 36%));
+
     --sidebar: var(--chrome);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
@@ -173,7 +199,9 @@
     --text-quilt-card: 1.125rem;
     --text-quilt-metric: 2rem;
     /* Dusty 색상 팔레트 */
+    --color-dusty-25: color-mix(in oklab, white, var(--color-dusty-50));
     --color-dusty-50: hsl(200 8% 98%);
+    --color-dusty-75: color-mix(in oklab, var(--color-dusty-50), var(--color-dusty-100));
     --color-dusty-100: hsl(195 6% 95%);
     --color-dusty-200: hsl(190 5% 90%);
     --color-dusty-300: hsl(185 5% 82%);
@@ -196,7 +224,9 @@
 
 @theme inline {
     --color-neutral-0: var(--neutral-0);
+    --color-neutral-25: var(--neutral-25);
     --color-neutral-50: var(--neutral-50);
+    --color-neutral-75: var(--neutral-75);
     --color-neutral-100: var(--neutral-100);
     --color-neutral-200: var(--neutral-200);
     --color-neutral-300: var(--neutral-300);
@@ -215,6 +245,14 @@
     --color-canvas: var(--canvas-color);
     --color-surface: var(--surface);
     --color-chrome: var(--chrome);
+    --color-chrome-soft: var(--chrome-soft);
+    --color-canvas-plain: var(--canvas-plain);
+    --color-canvas-grouped: var(--canvas-grouped);
+    --color-surface-solid: var(--surface-solid);
+    --color-surface-panel: var(--surface-panel);
+    --color-surface-overlay: var(--surface-overlay);
+    --shadow-panel: var(--panel-shadow);
+    --shadow-overlay: var(--overlay-shadow);
     --color-subtle: var(--subtle-color);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
