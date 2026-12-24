@@ -79,25 +79,11 @@ pnpm --filter web run build
 
 루트에서 `docker compose up --build`로 개발 서버를 시작합니다. 프로덕션 이미지 빌드는 `docker compose -f compose.yml build`로 검증합니다. 기본 포트는 web 3010, admin 3011이며 `.env.example`에서 포트 설정을 확인할 수 있습니다.
 
-## Project Structure
+## 프로젝트 구조
 
-```
-quilt-ui-kit/
-├── apps/
-│   ├── web/        # Main SvelteKit web application
-│   └── admin/      # Admin dashboard (SvelteKit)
-├── packages/       # Shared packages (if needed)
-├── node_modules/   # Dependencies
-└── package.json    # Root package configuration
-```
-
-## MCP Tools
-
-This project is configured to work with:
-
--   Serena MCP
--   Context7 MCP
--   Task Manager MCP
+- `apps/web/` — 디자인 시스템과 Overview, Design Lab을 제공하는 SvelteKit 앱
+- `apps/admin/` — SvelteKit 관리자 앱
+- `docs/` — 개발 기준서와 구현 문서
 
 ## License
 
