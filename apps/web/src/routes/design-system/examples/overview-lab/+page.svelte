@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { onMount } from 'svelte';
     import { Dialog, Popover } from 'bits-ui';
     import Bell from '@lucide/svelte/icons/bell';
@@ -368,7 +369,7 @@
                         </button>
                     </div>
                     <a
-                        href="/design-system#examples"
+                        href={resolve('/design-system') + '#examples'}
                         class="text-(--lab-accent-text) inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
                     >
                         <ArrowLeft class="size-3.5" /> 디자인시스템으로 돌아가기
@@ -1168,7 +1169,7 @@
                         </nav>
                         <div class="border-(--lab-line) mt-auto border-t pt-4">
                             <a
-                                href="/design-system#examples"
+                                href={resolve('/design-system') + '#examples'}
                                 class="text-(--lab-accent-text) inline-flex items-center gap-1.5 text-xs font-semibold"
                             >
                                 <ArrowLeft class="size-3.5" /> 디자인시스템으로 돌아가기

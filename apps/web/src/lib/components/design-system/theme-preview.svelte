@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import ChevronDown from '@lucide/svelte/icons/chevron-down';
     import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
     import { Button } from '$lib/components/ui/button';
@@ -85,7 +86,7 @@
                 </p>
             </div>
             <PostList posts={sorted} now={demoNow} />
-            <Button href="/free" variant="brand"
+            <Button href={resolve('/free')} variant="brand"
                 >전체 글 보기<ArrowUpRight aria-hidden="true" /></Button
             >
         </CardContent>

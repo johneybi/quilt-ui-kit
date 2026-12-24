@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import type { PreviewProps } from './previews';
     import { Avatar } from '$lib/components/ui/avatar';
     import { Input } from '$lib/components/ui/input';
@@ -67,7 +68,7 @@
                 <p>minseo@example.com</p>
                 <button aria-pressed={selected} onclick={() => (selected = !selected)}
                     >알림 {selected ? '켜짐' : '꺼짐'}</button
-                ><a href="/design-system">디자인 시스템</a>
+                ><a href={resolve('/design-system')}>디자인 시스템</a>
             {:else}
                 {#each ['사본 만들기', '보관', '삭제'] as action (action)}
                     {#if action === '삭제'}<hr />{/if}<button

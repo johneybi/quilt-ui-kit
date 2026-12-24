@@ -1,3 +1,4 @@
+import { resolve } from '$app/paths';
 import { getMockFreePosts, getMockFreeComments } from '$lib/api/mock-data';
 import type { BoardPost, CommunityComment } from '$lib/community/types';
 
@@ -9,7 +10,7 @@ const ago = (minutes: number) => new Date(demoNow.getTime() - minutes * 60_000).
 export const demoPosts: BoardPost[] = getMockFreePosts(1, 24).items.map((post, index) => ({
     id: post.id,
     title: post.title,
-    href: `/free/${post.id}`,
+    href: resolve('/free/[id]', { id: post.id }),
     author: post.author,
     category: post.tags?.[0],
     tags: post.tags,

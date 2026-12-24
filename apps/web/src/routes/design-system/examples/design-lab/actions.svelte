@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import type { PreviewProps } from './previews';
     import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import ArrowDown from '@lucide/svelte/icons/arrow-down';
@@ -47,7 +48,9 @@
             }}>본문 바로가기 <ArrowDown size={15} /></a
         >
         {#if contextual}<nav aria-label="게시판 메뉴">
-                <a href="/free">자유게시판</a><a href="/design-system">디자인 시스템</a>
+                <a href={resolve('/free')}>자유게시판</a><a href={resolve('/design-system')}
+                    >디자인 시스템</a
+                >
             </nav>{/if}
         <div class="destination" {id} bind:this={destination} tabindex="-1">오늘의 인기 글</div>
     {:else if name === '더 보기'}
@@ -67,7 +70,7 @@
                         size={15}
                     />{/if}</button
             >
-            <a href="/design-system"
+            <a href={resolve('/design-system')}
                 >문서 열기{#if variant === 2}<ArrowRight size={15} />{/if}</a
             >
         </div>

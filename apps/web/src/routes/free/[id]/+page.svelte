@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { goto } from '$app/navigation';
     import { Card, CardHeader, CardTitle } from '$lib/components/ui/card/index.js';
     import { Badge } from '$lib/components/ui/badge/index.js';
@@ -25,7 +26,7 @@
 
     // 목록으로 돌아가기
     function goBack(): void {
-        goto('/free');
+        goto(resolve('/free'));
     }
 
     let isLiked = $state(false);

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { page } from '$app/state';
     import { theme } from '$lib/stores/theme.svelte';
     import logo from '$lib/assets/logo.svg';
@@ -162,13 +163,13 @@
             aria-expanded={menuOpen}
             onclick={() => (menuOpen = !menuOpen)}><PanelLeft size={18} /></button
         >
-        <a class="brand" href="/design-system/examples/design-lab">
+        <a class="brand" href={resolve('/design-system/examples/design-lab')}>
             <img src={emblem} alt="" width="25" height="25" />
             <img src={logo} alt="QUILT" class="h-[17px]" />
             <span>Design Lab</span>
         </a>
         <nav aria-label="관련 화면">
-            <a href="/design-system" aria-label="디자인 시스템" title="디자인 시스템"
+            <a href={resolve('/design-system')} aria-label="디자인 시스템" title="디자인 시스템"
                 ><BookOpen size={16} /><span>디자인 시스템</span></a
             >
             <a
@@ -445,7 +446,7 @@
                     {#key experiment}<Comparison name={experiment} {url} />{/key}
                 {/if}
 
-                {#if originals.length}
+                {#if originals.length && import.meta.env.MODE !== 'pages'}
                     {#key active.name}
                         <details class="original" bind:open={originalOpen}>
                             <summary>QUILT 원본 미리보기 <ChevronRight size={16} /></summary>
@@ -475,9 +476,11 @@
                 <section class="references">
                     <div class="reference-heading">
                         <h2>레퍼런스</h2>
-                        <a href="http://127.0.0.1:5210/" target="_blank" rel="noreferrer"
-                            ><Library size={16} />로컬 자료 전체<ArrowUpRight size={14} /></a
-                        >
+                        {#if import.meta.env.MODE !== 'pages'}
+                            <a href="http://127.0.0.1:5210/" target="_blank" rel="noreferrer"
+                                ><Library size={16} />로컬 자료 전체<ArrowUpRight size={14} /></a
+                            >
+                        {/if}
                     </div>
                     <div class="sources">
                         {#each references as { link, title, files } (link ?? files[0])}
@@ -488,7 +491,10 @@
                                 </a>
                             {:else}
                                 <span
-                                    >{title} · {files.join(' · ')}<small>apps/admin/src</small
+                                    >{title} · {files.join(' · ')}<small
+                                        >{import.meta.env.MODE === 'pages'
+                                            ? '참고 자료'
+                                            : 'apps/admin/src'}</small
                                     ></span
                                 >
                             {/if}
@@ -496,14 +502,17 @@
                             <p>아직 연결된 자료가 없습니다.</p>
                         {/each}
                     </div>
-                    <details class="guide">
-                        <summary>로컬 자료 실행 방법</summary>
-                        <p>
-                            레퍼런스를 저장한 컴퓨터에서 저장소 루트를 열고 아래 명령을 실행하세요.
-                            외부 예제와 기존 QUILT는 로컬 서버의 해당 화면에서 열립니다.
-                        </p>
-                        <code>node data/design-references/code/serve.cjs</code>
-                    </details>
+                    {#if import.meta.env.MODE !== 'pages'}
+                        <details class="guide">
+                            <summary>로컬 자료 실행 방법</summary>
+                            <p>
+                                레퍼런스를 저장한 컴퓨터에서 저장소 루트를 열고 아래 명령을
+                                실행하세요. 외부 예제와 기존 QUILT는 로컬 서버의 해당 화면에서
+                                열립니다.
+                            </p>
+                            <code>node data/design-references/code/serve.cjs</code>
+                        </details>
+                    {/if}
                 </section>
                 {#if !experiment}
                     <section class="related">

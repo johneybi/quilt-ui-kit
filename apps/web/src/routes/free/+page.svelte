@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { PostCardList } from '$lib/components/community';
     import { Card, CardContent } from '$lib/components/ui/card';
     import { Pagination } from '$lib/components/ui/pagination';
@@ -11,7 +12,7 @@
             (post): BoardPost => ({
                 id: post.id,
                 title: post.title,
-                href: `/free/${post.id}`,
+                href: resolve('/free/[id]', { id: post.id }),
                 author: post.author,
                 createdAt: post.created_at,
                 views: post.views,

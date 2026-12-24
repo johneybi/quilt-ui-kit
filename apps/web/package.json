@@ -6,6 +6,7 @@
     "scripts": {
         "dev": "vite dev",
         "build": "vite build",
+        "build:pages": "node scripts/build-pages.mjs",
         "preview": "vite preview",
         "prepare": "svelte-kit sync",
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -22,6 +23,7 @@
         "@lucide/svelte": "^0.540.0",
         "@playwright/test": "^1.49.1",
         "@sveltejs/adapter-node": "^6.0.6",
+        "@sveltejs/adapter-static": "^4.0.1",
         "@sveltejs/kit": "^3.4.1",
         "@sveltejs/vite-plugin-svelte": "^7.3.3",
         "@tailwindcss/forms": "^0.5.9",

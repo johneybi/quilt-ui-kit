@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import '../app.css';
     import favicon from '$lib/assets/logo.svg';
     import { onMount } from 'svelte';
@@ -12,7 +13,7 @@
     import Layers from '@lucide/svelte/icons/layers';
 
     const { children } = $props(); // Svelte 5
-    const segments = $derived(page.url.pathname.split('/'));
+    const segments = $derived(page.route.id?.split('/') ?? []);
     const isDesignSystem = $derived(segments[1] === 'design-system');
     const isExample = $derived(isDesignSystem && segments[2] === 'examples');
     onMount(initTheme);
@@ -42,17 +43,17 @@
             >
                 {#snippet navigation()}
                     <a
-                        href="/design-system#foundations"
+                        href={resolve('/design-system') + '#foundations'}
                         class="text-secondary-foreground hover:text-foreground flex items-center gap-2 text-sm"
                         ><Palette class="size-5" />스타일</a
                     >
                     <a
-                        href="/design-system#components"
+                        href={resolve('/design-system') + '#components'}
                         class="text-secondary-foreground hover:text-foreground flex items-center gap-2 text-sm"
                         ><Blocks class="size-5" />컴포넌트</a
                     >
                     <a
-                        href="/design-system#boards"
+                        href={resolve('/design-system') + '#boards'}
                         class="text-secondary-foreground hover:text-foreground flex items-center gap-2 text-sm"
                         ><Layers class="size-5" />커뮤니티 패턴</a
                     >

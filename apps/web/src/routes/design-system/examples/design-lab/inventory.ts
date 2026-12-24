@@ -1,3 +1,4 @@
+import { resolve } from '$app/paths';
 import { previews } from './previews';
 import { analysisFor } from './atomic';
 import markdownSource from '../../../../../../../docs/quilt_ui_inventory.md?raw';
@@ -41,8 +42,8 @@ export const sources: Record<string, string> = {
     D: 'TDS · 토스 기술 글'
 };
 
-export const overview = '/design-system/examples/overview';
-export const overviewLab = overview + '-lab?variant=quilt&view=';
+export const overview = resolve('/design-system/examples/overview');
+export const overviewLab = resolve('/design-system/examples/overview-lab') + '?variant=quilt&view=';
 
 // 인벤토리의 표만 읽고 목차와 비교 질문은 제외한다.
 function readInventory(markdown: string) {
@@ -143,11 +144,11 @@ function referenceUrl(ref: string) {
     if (site === 'L') return overviewLab + (file === 'lab-explorer' ? 'colors' : 'overview');
     if (site === 'W')
         return file === 'theme-preview'
-            ? '/design-system#themes'
+            ? resolve('/design-system') + '#themes'
             : file === 'app'
-              ? '/design-system#foundations'
+              ? resolve('/design-system') + '#foundations'
               : overview;
-    if (site === 'M') return null;
+    if (site === 'M' || import.meta.env.MODE === 'pages') return null;
     if (site === 'Q') {
         const base = local + '5213/';
         if (file.startsWith('comment-')) return base + 'design-system#comments';

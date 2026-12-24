@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { Popover } from 'bits-ui';
     import Bell from '@lucide/svelte/icons/bell';
     import { theme, setTheme } from '$lib/stores/theme.svelte';
@@ -57,7 +58,7 @@
                 >
             </select>
         </label>
-        <a class="text-info font-semibold" href="/design-system#examples"
+        <a class="text-info font-semibold" href={resolve('/design-system') + '#examples'}
             >디자인시스템으로 돌아가기</a
         >
     </Popover.Content>
