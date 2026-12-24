@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { page } from '$app/state';
     import { DropdownMenu } from 'bits-ui';
     import { Card } from '$lib/components/ui/card';
@@ -19,7 +20,7 @@
     const links = Object.entries(views).map(([key, label]) => ({
         key,
         label,
-        href: key === 'overview' ? '/design-system/examples/overview' : '?view=' + key
+        href: key === 'overview' ? resolve('/design-system/examples/overview') : '?view=' + key
     }));
     const view = $derived(
         links.find((link) => link.key === page.url.searchParams.get('view')) ?? links[0]

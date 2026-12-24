@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { Button } from '$lib/components/ui/button';
     import { Input } from '$lib/components/ui/input';
     import { NeoKeyButton } from '$lib/components/ui/neo-key-button';
@@ -328,7 +329,7 @@
                 {added.filter(Boolean).length}개 항목 선택
             </p>
         {:else if name === '접고 펴는 행'}
-            <a class="text-sm underline" href="/free">커뮤니티에서 더 보기</a>
+            <a class="text-sm underline" href={resolve('/free')}>커뮤니티에서 더 보기</a>
         {/if}
     {/if}
 </div>

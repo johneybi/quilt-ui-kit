@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { onMount, type Snippet } from 'svelte';
     import Search from '@lucide/svelte/icons/search';
     import User from '@lucide/svelte/icons/user';
@@ -109,7 +110,7 @@
             >
                 <AlignJustify class="text-dusty-600 dark:text-dusty-400 h-6 w-6" />
             </button>
-            <a href="/" class="flex min-h-11 items-center">
+            <a href={resolve('/')} class="flex min-h-11 items-center">
                 <img src={Logo} alt="Quilt" class="h-6 w-auto md:h-8" />
             </a>
         </div>
@@ -120,19 +121,19 @@
                 {@render navigation()}
             {:else}
                 <a
-                    href="/design-system"
+                    href={resolve('/design-system')}
                     class="text-dusty-700 dark:text-dusty-300 flex items-center gap-2 transition-colors hover:text-blue-600"
                     ><Blocks class="h-5 w-5" />디자인시스템</a
                 >
                 <a
-                    href="/"
+                    href={resolve('/')}
                     class="text-dusty-700 dark:text-dusty-300 flex items-center transition-colors hover:text-blue-600"
                 >
                     <Home class="mr-2 h-5 w-5" />
                     홈
                 </a>
                 <a
-                    href="/free"
+                    href={resolve('/free')}
                     class="text-dusty-700 dark:text-dusty-300 flex items-center transition-colors hover:text-blue-600"
                 >
                     <Rss class="mr-2 h-5 w-5" />
@@ -236,7 +237,7 @@
                 {@render drawerContent(() => (isDrawerOpen = false))}
             {:else}
                 <a
-                    href="/design-system"
+                    href={resolve('/design-system')}
                     class="text-brand mb-4 flex min-h-11 items-center gap-2"
                     onclick={() => (isDrawerOpen = false)}><Blocks class="size-4" />디자인시스템</a
                 >

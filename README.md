@@ -4,6 +4,15 @@ Quilt는 Svelte 5로 구현한 디자인 시스템입니다. 현재 커뮤니티
 
 작업을 시작할 때 [프로젝트 운영 기준](CONTRIBUTING.md)에서 브랜치·커밋·PR 규칙과 산출물 배포 방식을 확인합니다.
 
+## 포트폴리오 데모
+
+-   [디자인시스템](https://johneybi.github.io/quilt-ui-kit/design-system/) — 색상·테마·컴포넌트
+-   [Overview](https://johneybi.github.io/quilt-ui-kit/design-system/examples/overview/) — 대시보드와 기간별 데이터
+-   [Design Lab](https://johneybi.github.io/quilt-ui-kit/design-system/examples/design-lab/) — UI 인벤토리와 모션 변수 실험
+-   [Overview Lab](https://johneybi.github.io/quilt-ui-kit/design-system/examples/overview-lab/?variant=quilt&view=overview) — 시안 비교와 상태 탐색
+
+`pnpm --dir apps/web build:pages`로 합성 데이터를 사용하는 정적 데모를 생성합니다. 기존 `pnpm --dir apps/web build` 명령은 Node 서버를 빌드합니다. 로컬 참조 자료의 미리보기는 로컬 실행에서 사용할 수 있습니다.
+
 ## 로컬 개발
 
 Node.js는 `.nvmrc`의 24.11.1, pnpm은 루트 `package.json`의 10.34.9를 기준으로 합니다. 저장소 루트에서 Corepack을 활성화한 뒤 `pnpm --version`이 `10.34.9`인지 확인합니다.
